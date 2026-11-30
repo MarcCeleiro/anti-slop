@@ -8,11 +8,11 @@ C-01 to C-15
 
 ### C-01 · Invented numbers · high
 
-- What: statistics, percentages, counts and metrics that nobody supplied ("Trusted by 10,000+ teams", "98% satisfaction", "3x faster").
+- What: statistics, percentages, counts and metrics that nobody supplied ("Trusted by 10,000+ teams", "98% satisfaction", "3x faster"). Also deltas with no series behind them ("+12% this week"), and guessed facts dressed as knowledge ("details are scarce, but it was likely founded in the 1990s").
 - Why: they are false, and readers who check will distrust everything else.
 - Bad → good: "Join 10,000+ happy customers" → leave it out, or use the real figure with its source.
-- Detect: numbers with "+", "%", "x" in marketing copy. Review question: "Where does this number come from?" If there is no answer, remove it.
-- Exceptions: figures provided by the owner, with a date or source.
+- Detect: numbers with "+", "%", "x" in marketing copy, `+N% this week` badges, "likely founded in", "is believed to have", "little is known about". Review question: "Where does this number come from?" If there is no answer, remove it.
+- Exceptions: figures provided by the owner, with a date or source. When editing someone else's text, flag a figure you cannot verify instead of deleting it. When editing a sourced figure, keep its precision and its markers: do not round it again, and keep the "≈", "~" or "<5" that marks an estimate or a suppressed value.
 
 ### C-02 · Invented people, quotes and logos · high
 
@@ -20,14 +20,14 @@ C-01 to C-15
 - Why: they are false and often recognisable as placeholders.
 - Bad → good: a testimonial from "Sarah Chen, CTO at Acme" → no testimonial section until there are real ones, or a clearly marked placeholder in a draft that will not ship.
 - Detect: list of placeholder names and companies in `detect.py` (`C-02`).
-- Exceptions: documentation examples marked as fictional.
+- Exceptions: documentation examples marked as fictional. When editing existing work, flag a testimonial or logo you cannot verify and leave the decision to the owner.
 
 ### C-03 · Empty value proposition · high
 
-- What: headlines and intros that say nothing specific. "Empower your team with our innovative platform." "Solutions that make a difference." "Your partner for digital transformation."
+- What: headlines and intros that say nothing specific. "Empower your team with our innovative platform." "Solutions that make a difference." "Your partner for digital transformation." A common variant is the audience sweep, which names both ends of a range instead of the real audience ("Whether you're a seasoned pro or just starting out", "from startups to enterprises", "and everything in between").
 - Why: any company could sign them, so they tell the reader nothing.
 - Bad → good: "Empower your business with smart solutions" → "Booking software for physiotherapy clinics. Patients book and pay online."
-- Detect: review question: "Would this sentence fit a competitor's site unchanged?" Buzzword lists (EN-02, CA-01, ES-01).
+- Detect: review question: "Would this sentence fit a competitor's site unchanged?" Buzzword lists (EN-02, CA-01, ES-01). For the sweep, `whether you're … or`, `and everything in between`, `from startups to enterprises`, `teams of all sizes`, `no matter your`.
 - Exceptions: none.
 
 ### C-04 · Generic and repeated calls to action · medium
@@ -48,7 +48,7 @@ C-01 to C-15
 
 ### C-06 · Explaining the obvious · high
 
-- What: microcopy and sentences that describe what the reader already sees or will discover by acting: "Below you will find the data you submitted", "If you reply to this email, your reply will reach the sender", a description under a table that restates its column names, helper text that repeats the label.
+- What: microcopy and sentences that describe what the reader already sees or will discover by acting: "Below you will find the data you submitted", "If you reply to this email, your reply will reach the sender", a description under a table that restates its column names, helper text that repeats the label, a placeholder that repeats it ("Enter your email" under "Email"), and a blurb under every item of a menu or dropdown when the names alone already tell them apart.
 - Why: it adds reading time and sounds like the system talking to itself.
 - Bad → good: an internal notification with three explanatory lines → the title and the data. An acknowledgement email → one sentence: "We have received your request and will contact you."
 - Detect: sentences that start with "Below", "Here you can", "This section", "If you…, …", helper text that repeats its label.

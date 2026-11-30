@@ -20,6 +20,7 @@ The detector only raises suspicions. The final call is always a look at the rend
 6. Decoration and imagery: D-45 to D-49
 7. Motion and interaction: D-50 to D-58
 8. Quality floor: D-60
+9. Charts: D-61 to D-62
 
 ## 1. Containers and surfaces
 
@@ -44,7 +45,7 @@ The detector only raises suspicions. The final call is always a look at the rend
 - What: a box with a thick coloured border on only one side, usually left or top, as an "accent". Also the callout with a left bar and a tinted fill.
 - Why: it is the single most recognisable generated-UI tell. It decorates without meaning anything, and when every note, quote and card has the stripe it stops signalling anything.
 - Bad → good: `border-left: 4px solid var(--accent)` on every feature card → no border, a heading and space. If the box must stand out, use a full subtle tint or a leading icon that means something.
-- Detect: CSS `border-(left|right|top|bottom|inline-start|block-start): Npx solid` with N ≥ 2 while the other sides have no border. Tailwind `border-l-4`, `border-t-2`, `border-s-4`, `border-l-[3px]`. Severity rises when the box also has a radius.
+- Detect: CSS `border-(left|right|top|bottom|inline-start|block-start): Npx solid` with N ≥ 2 while the other sides have no border. Tailwind `border-l-4`, `border-t-2`, `border-s-4`, `border-l-[3px]`. Severity rises when the box also has a radius. The same stripe also comes without a border: an inset shadow on one side (`box-shadow: inset 4px 0 0`, `shadow-[inset_4px_0_0_…]`), a narrow `::before` or `::after` strip pinned to one edge, or an absolutely positioned `w-1` div along `inset-y-0 left-0`.
 - Exceptions: blockquotes in long-form text, the active item in a navigation list, status regions where the colour encodes state (error, warning) and the pattern is used once, diff and code annotations, table rows with a 1px bottom divider.
 
 ### D-04 · Stacked chrome · medium
@@ -92,7 +93,7 @@ The detector only raises suspicions. The final call is always a look at the rend
 
 ### D-10 · Default font without intent · medium
 
-- What: Inter, Roboto, Arial, Helvetica, Open Sans, Lato, Montserrat, Poppins or `system-ui` used as the only face, chosen because it was there. Also the reflex "tasteful" picks: Playfair Display, Fraunces, Instrument Serif, Space Grotesk, DM Sans.
+- What: Inter, Roboto, Arial, Helvetica, Open Sans, Lato, Montserrat, Poppins or `system-ui` used as the only face, chosen because it was there. Also the reflex "tasteful" picks: Playfair Display, Fraunces, Instrument Serif, Space Grotesk, DM Sans, Geist, and JetBrains Mono or Fira Code outside code.
 - Why: it makes every product look like every other one.
 - Bad → good: `font-family: Inter, sans-serif` on a cultural festival site → a face that belongs to the subject, or the brand's face. For product UI, the platform font is a legitimate deliberate choice.
 - Detect: the first family in `font-family`, Google Fonts URLs, Tailwind `fontFamily` config.
@@ -108,10 +109,10 @@ The detector only raises suspicions. The final call is always a look at the rend
 
 ### D-12 · Eyebrow above every heading · high
 
-- What: a small uppercase, tracked, often coloured label above a heading ("FEATURES", "OUR PROCESS", "WHY US").
+- What: a small uppercase, tracked, often coloured label above a heading ("FEATURES", "OUR PROCESS", "WHY US"). A variant is the pill badge above the H1: a bordered capsule, often with a small dot that may pulse, holding a line such as "Now with AI" or "New in 2.0" that the headline already says. It does not need uppercase to be an eyebrow.
 - Why: it repeats the heading, adds a third level of type that rarely means anything, and is one of the most recognisable template moves.
 - Bad → good: `<span class="uppercase tracking-widest text-xs text-indigo-600">Features</span><h2>Everything you need</h2>` → `<h2>Features</h2>` with a real sentence below.
-- Detect: classes named `eyebrow`, `kicker`, `overline`, `pretitle`, or `uppercase` + `tracking-*` + `text-xs`/`text-sm` on an element placed just before an `h1`–`h3`.
+- Detect: classes named `eyebrow`, `kicker`, `overline`, `pretitle`, or `uppercase` + `tracking-*` + `text-xs`/`text-sm` on an element placed just before an `h1`–`h3`. For the pill, a `rounded-full` + `border` + `text-xs`/`text-sm` element just before the `h1` that holds a small `rounded-full` dot (`size-2`, `h-2 w-2`).
 - Exceptions: a real category or date above an article title, in an editorial context, used consistently.
 
 ### D-13 · Small grey uppercase labels · medium
@@ -132,11 +133,11 @@ The detector only raises suspicions. The final call is always a look at the rend
 
 ### D-15 · Weight noise · medium
 
-- What: bold scattered through menus, labels and paragraphs, or the opposite, one weight for everything so nothing stands out.
+- What: bold scattered through menus, labels and paragraphs, or the opposite, one weight for everything so nothing stands out. Also weights of 800 and 900 used to build a hierarchy that size and space should carry.
 - Why: emphasis only works when it is rare. Bold submenus and bold labels everywhere flatten the page.
 - Bad → good: every menu item at 600 → regular items, the current one marked by colour or an indicator.
-- Detect: proportion of elements with `font-bold`/`font-semibold`/`font-weight: 600+`. In prose see W-37.
-- Exceptions: data tables where totals are bold, headings.
+- Detect: proportion of elements with `font-bold`/`font-semibold`/`font-weight: 600+`. `font-extrabold`, `font-black` and `font-weight: 800` or `900`. In prose see W-37.
+- Exceptions: data tables where totals are bold, headings, and display faces or brands built on a black weight.
 
 ### D-16 · Monospace as costume · medium
 
@@ -234,7 +235,7 @@ The detector only raises suspicions. The final call is always a look at the rend
 - Why: random colour reads as noise and makes people look for a meaning that is not there.
 - Bad → good: map pins in blue and red with no meaning → one colour, or a colour per category that matches the legend.
 - Detect: review question: "What does each colour mean?" Default blues (`#3b82f6`, `#2563eb`, `#007bff`) in a branded project.
-- Exceptions: data where colour encodes a real category.
+- Exceptions: data where colour encodes a real category. Legend ramps, category colours and official colours (transport lines, parties, operators) carry information. When polishing, leave them as they are.
 
 ### D-28 · Two-tone headline · medium
 
@@ -252,7 +253,7 @@ The detector only raises suspicions. The final call is always a look at the rend
 - Why: it makes the page feel broken and hard to scan.
 - Bad → good: form fields with `margin: 4px` → 16–24px between fields, 8px between label and input, comfortable padding inside controls.
 - Detect: padding below about half the font size inside controls, `gap-0`/`gap-1` between blocks, text within 16px of the viewport edge on mobile.
-- Exceptions: dense data views designed as such.
+- Exceptions: dense data views designed as such. In a tool for specialists the density is the feature, so a fix for D-30 must not show less information per screen than before. Count the visible values before and after the change. Find the room in padding, line height or type size, never by dropping rows or hiding figures.
 
 ### D-31 · Spacing without rhythm · medium
 
@@ -274,21 +275,21 @@ The detector only raises suspicions. The final call is always a look at the rend
 
 - What: some rows aligned left and others stretched across, lists with a left padding that breaks the page edge, labels and values on different baselines, icons not centred with their text.
 - Why: misalignment is the clearest sign that nobody looked at the result.
-- Bad → good: list rows where some items have a two-line layout and others span the full width → one row pattern for the whole list.
-- Detect: review at desktop and mobile widths. Look for `pl-*` on lists inside already padded containers.
+- Bad → good: list rows where some items have a two-line layout and others span the full width → one row pattern for the whole list. When one item sits a pixel or two off, move the edge into the container's padding or a shared variable, and move the minority onto the line most items already share. A one-off nudge fixes one width and breaks the next.
+- Detect: review at desktop and mobile widths. Look for `pl-*` on lists inside already padded containers, and for one-off nudges such as `ml-[2px]`, `translate-y-[1px]` or `relative top-[1px]`.
 - Exceptions: none.
 
 ### D-34 · Identical icon-card grid · high
 
-- What: the classic three (or four, or six) equal cards, each with an icon, a short heading and two lines of text, used as a page section.
+- What: the classic three (or four, or six) equal cards, each with an icon, a short heading and two lines of text, used as a page section. Two variants come from the same reflex. The bento grid mixes one or two wide or tall cards with small ones to look like an app, whatever the content weighs. The template pricing block always has three tiers, with the middle one raised, ringed and badged "Most popular".
 - Why: it is the most common generated section. It forces content into equal boxes whether or not the items are equal.
 - Bad → good: "Fast · Secure · Scalable" cards → a short paragraph, a list with real detail, or one strong example.
-- Detect: `grid-cols-3`/`md:grid-cols-3`/`repeat(3, …)` whose children all hold an icon plus heading plus paragraph.
-- Exceptions: real collections of similar objects (products, people, articles).
+- Detect: `grid-cols-3`/`md:grid-cols-3`/`repeat(3, …)` whose children all hold an icon plus heading plus paragraph. For bento, framed children in one grid that mix `col-span-2` or `row-span-2` with span-1 siblings. For pricing, "Most popular", "Recommended" or "Best value" in a badge inside a three-column grid, with `scale-105`, `ring-2` or `-translate-y-*` on the middle card only.
+- Exceptions: real collections of similar objects (products, people, articles), and real pricing where one plan is in fact the one most people choose.
 
 ### D-35 · Hero metric and KPI strip · high
 
-- What: a big number with a small label and a gradient accent ("10x faster", "99.9% uptime"), or a row of KPI tiles on top of a dashboard that nobody acts on.
+- What: a big number with a small label and a gradient accent ("10x faster", "99.9% uptime"), or a row of KPI tiles on top of a dashboard that nobody acts on. Inside one tile, the same quantity said several times: the figure, an arrow, a percentage, the word "up", a sentence that repeats the change, and a ratio or remainder of the same number. A tile needs a label, the figure and at most one line of context.
 - Why: the numbers are often invented (see C-01) and KPI strips push the useful content down.
 - Bad → good: four KPI tiles above an admin screen → the list or table people came for, with the one figure that matters in the page title.
 - Detect: large `text-4xl`+ numbers followed by a small label, repeated in a row. Review question: "Which decision does this number support?"
@@ -341,8 +342,8 @@ The detector only raises suspicions. The final call is always a look at the rend
 - What: hard-coded colours, sizes and spacings that bypass the existing tokens or variables.
 - Why: one-off values drift and create D-40.
 - Bad → good: `color: #1d4ed8` in a component → `color: var(--color-primary)`.
-- Detect: hex colours and pixel values in component files when the project defines tokens or CSS variables.
-- Exceptions: one-time art direction, documented.
+- Detect: hex colours and pixel values in component files when the project defines tokens or CSS variables. Spacing off a 4px grid (`p-[7px]`, `gap: 13px`) is a one-off even in a project without tokens. Snap it to the nearest step. Steps of 2, 6, 10 and 14px are fine inside controls.
+- Exceptions: one-time art direction, documented, and an odd value that centres something exactly.
 
 ### D-42 · Template sameness · medium
 
@@ -356,11 +357,11 @@ The detector only raises suspicions. The final call is always a look at the rend
 
 ### D-45 · Emoji and unicode as icons · high
 
-- What: emoji or symbols (✨, 🚀, ✅, ★, →) standing in for icons in headings, lists, buttons and features.
-- Why: they render differently on each system, cannot be styled, and are a strong generated tell.
+- What: emoji or symbols (✨, 🚀, ✅, ★, →) standing in for icons in headings, lists, buttons and features. That includes the arrow after a link or button label ("Learn more →"), and sparkle, wand, robot and lightning icons from an icon set used as feature icons.
+- Why: they render differently on each system, cannot be styled, and are a strong generated tell. A screen reader also reads an arrow glyph aloud, and the label already says where the link goes.
 - Bad → good: "🚀 Fast setup" → a real icon from the project's set, or no icon.
-- Detect: emoji code points inside headings, buttons, list items and labels.
-- Exceptions: user-generated content, chat apps, informal channels where emoji are part of the voice. A star rating is information when it varies and has a source. A row of five stars over every hand-picked review is decoration.
+- Detect: emoji code points inside headings, buttons, list items and labels. `→`, `›`, `»` or `->` right before `</a>` or `</button>`, and an arrow component (`ArrowRight`, `ChevronRight`) as the last child of a text link. `Sparkles`, `Wand2`, `Bot` or `Zap` imported for a feature section.
+- Exceptions: ↗ on links that leave the site, arrows in icon-only previous and next buttons that have an accessible name, breadcrumb and step separators, and ← in right-to-left scripts. User-generated content, chat apps, informal channels where emoji are part of the voice. A star rating is information when it varies and has a source. A row of five stars over every hand-picked review is decoration.
 
 ### D-46 · Icon in a tinted circle · medium
 
@@ -375,12 +376,12 @@ The detector only raises suspicions. The final call is always a look at the rend
 - What: many small chips and pills ("New", "Beta", "AI", status, tags) scattered across a view.
 - Why: when everything is tagged nothing is.
 - Bad → good: five pills per card → one status where it matters, the rest as plain text.
-- Detect: more than about five `rounded-full` + `text-xs` + padding chips per view.
+- Detect: more than about five `rounded-full` + `text-xs` + padding chips per view. For each badge, check that the code renders it from data. A "Live", "New" or "Synced" chip that always renders the same text is decoration.
 - Exceptions: tag-based interfaces (filters, labels in an inbox) and line or route chips that carry identity.
 
 ### D-48 · Fake instrumentation · medium
 
-- What: decorative numbers (01/02/03), coordinates, version codes, grid backgrounds, stripes, grain and technical labels that do not refer to anything real. Also numbered navigation items, "02 / Selected work" labels, "01 / 03" counters on things that are not a sequence, and the year in Roman numerals in the footer ("© MMXXVI").
+- What: decorative numbers (01/02/03), coordinates, version codes, grid backgrounds, stripes, grain and technical labels that do not refer to anything real. Also numbered navigation items, "02 / Selected work" labels, "01 / 03" counters on things that are not a sequence, and the year in Roman numerals in the footer ("© MMXXVI"). Status claims written as fixed text ("All systems operational", "Synced", a "Live" label) that no condition or query decides are the same fake.
 - Why: they imitate rigour. If the element could be replaced by random text without anyone noticing, it is decoration in disguise.
 - Bad → good: "01 / Discovery, 02 / Design" on unordered items → plain headings. Numbering only for real sequences.
 - Detect: `01`, `02`, `03` labels next to headings, `repeating-linear-gradient` and tiled grid backgrounds, `feTurbulence` grain.
@@ -388,21 +389,21 @@ The detector only raises suspicions. The final call is always a look at the rend
 
 ### D-49 · Generic imagery · medium
 
-- What: stock photos of smiling teams at laptops, 3D blobs, abstract waves, unDraw-style illustrations, fake device mockups with made-up screens.
+- What: stock photos of smiling teams at laptops, 3D blobs, abstract waves, unDraw-style illustrations, fake device mockups with made-up screens. Also the fake terminal window: three red, yellow and green dots, a prompt and commands typed out letter by letter as the hero or feature visual.
 - Why: they carry no information about this product and look generated.
 - Bad → good: a mockup with invented dashboard numbers → a real screenshot, a real photo of the place or team, or no image.
-- Detect: filenames and alt text such as `hero-illustration`, `mockup`, `blob`, `abstract`. Review question: "Is this image of something real here?"
-- Exceptions: projects that commission or license an illustration style on purpose.
+- Detect: filenames and alt text such as `hero-illustration`, `mockup`, `blob`, `abstract`. Review question: "Is this image of something real here?" For the terminal, three sibling `rounded-full` dots in red, yellow and green, the hex values `#ff5f56`, `#ffbd2e` and `#27c93f` (or `#ff5f57`, `#febc2e`, `#28c840`), and typewriter code (`typed.js`, `TypeAnimation`, `steps(` in a width keyframe).
+- Exceptions: projects that commission or license an illustration style on purpose, and a developer tool that shows its own real commands and output.
 
 ## 7. Motion and interaction
 
 ### D-50 · Entrance animation on everything · high
 
-- What: every section fades up, zooms in or slides in on scroll. Big elements scale from 0.8 to 1 on load. Headlines split into lines or words that slide up from a mask, and paragraphs that stay faded until they reach the middle of the screen.
+- What: every section fades up, zooms in or slides in on scroll. Big elements scale from 0.8 to 1 on load. Headlines split into lines or words that slide up from a mask, and paragraphs that stay faded until they reach the middle of the screen. Numbers that count up from zero on load and charts that redraw from zero every time they mount are the same pattern for figures.
 - Why: it delays content, repeats the same gesture, and is the default of scroll-animation libraries. Text that is invisible at rest also fails in screenshots, print, reader mode and for anyone who jumps to an anchor: they see a blank or half-faded block.
-- Bad → good: `data-aos="fade-up"` on every block → content visible at rest. Keep at most one authored moment that says something (a drawing line, a map that settles).
-- Detect: `data-aos`, `whileInView`, `initial={{ opacity: 0`, `animate-fade-*`, `fade-up`, `zoom-in`, IntersectionObserver adding reveal classes to many elements, `animation-timeline: view()`, `data-split` or SplitText on headings. Take a screenshot without scrolling: any text that is missing or faded fails.
-- Exceptions: one considered sequence on a landing page, with a reduced-motion alternative.
+- Bad → good: `data-aos="fade-up"` on every block → content visible at rest. Keep at most one authored moment that says something (a drawing line, a map that settles). When an entrance animation goes, its hidden start state (`opacity: 0`, `initial`) and any timeout or end handler that waited for it go too.
+- Detect: `data-aos`, `whileInView`, `initial={{ opacity: 0`, `animate-fade-*`, `fade-up`, `zoom-in`, IntersectionObserver adding reveal classes to many elements, `animation-timeline: view()`, `data-split` or SplitText on headings. Take a screenshot without scrolling: any text that is missing or faded fails. For figures, `CountUp`, `useCountUp`, `countup.js`, `odometer`, `data-count`.
+- Exceptions: one considered sequence on a landing page, with a reduced-motion alternative. A number that moves from its old value to a new one after a user action.
 
 ### D-51 · Bounce and elastic easing · medium
 
@@ -434,7 +435,7 @@ The detector only raises suspicions. The final call is always a look at the rend
 - Why: constant motion pulls attention from content and costs battery.
 - Bad → good: a pulsing "live" dot on a static page → a static dot, or none.
 - Detect: `animation: … infinite`, `animate-pulse`, `animate-ping`, `animate-spin` outside loading states, `<marquee>`.
-- Exceptions: real loading and recording indicators.
+- Exceptions: real loading and recording indicators, and a status dot that the code shows or hides from real state.
 
 ### D-55 · Modal by default · medium
 
@@ -472,8 +473,26 @@ The detector only raises suspicions. The final call is always a look at the rend
 
 ### D-60 · Broken basics · medium
 
-- What: touch targets smaller than 44×44px on mobile, focus outlines removed without a replacement, skipped heading levels, inputs below 16px on iOS (they trigger zoom), images without meaningful `alt`.
+- What: touch targets smaller than 44×44px on mobile, focus outlines removed without a replacement, skipped heading levels, inputs below 16px on iOS (they trigger zoom), images without meaningful `alt`. Also dead controls: links to `#` or `javascript:void(0)`, buttons with empty handlers, a `div` or `span` with a click handler where a button belongs, icon-only buttons with no accessible name, an input whose only label is its placeholder, and status shown by colour alone.
 - Why: these are not style choices. They break use for real people.
 - Bad → good: `outline: none` on buttons → a visible themed focus ring.
-- Detect: `outline: none`/`outline-0` without a `focus-visible` style, heading order, control sizes.
+- Detect: `outline: none`/`outline-0` without a `focus-visible` style, heading order, control sizes. `href="#"`, `href=""`, `javascript:void(0)`, `onClick={() => {}}`, `<div onClick`, a `<button>` whose only child is an `<svg>` and that has no `aria-label`.
 - Exceptions: none.
+
+## 9. Charts
+
+### D-61 · Chart chrome · medium
+
+- What: a plot wrapped in a frame, dark or thick gridlines, heavy axis lines, a filled plot background, shadows or glows on bars and lines, 3D. A legend that makes the reader match colours to names when each series could be labelled at its end. A value printed on every point when the axis already gives it.
+- Why: the scaffolding competes with the data, and a legend sends the eye back and forth for every line.
+- Bad → good: a line chart with a boxed plot, 2px grey gridlines and a legend below → hairline gridlines or none, no axis border, and each series named with its last value at the end of its line. The chart type, data, series colours and scale stay the same.
+- Detect: Chart.js `legend: { display: true }` with a single dataset, `grid: { lineWidth: 2 }` or more, `border: { width: 2 }` or more, `datalabels: { display: true }`. Recharts `<Legend` where the lines could be labelled directly, `<CartesianGrid` with the default stroke. Review question: "What does the eye land on first, the data or the frame?"
+- Exceptions: more than about four series, marks too close together to label, a library that cannot label that series type. When polishing an existing chart, change the scaffolding only (axes, labels, grid, tooltips). The data, colours and marks stay as they are.
+
+### D-62 · Chart titles and reading instructions · medium
+
+- What: titles that name the chart type ("Bar chart of revenue by month") or a generic label ("Overview", "Performance", "Analytics"), captions that explain how to read the chart ("Each bar represents a month", "Hover for details"), and charts added to fill a dashboard with no question behind them.
+- Why: the reader can see it is a bar chart. The title is the one place to say what the chart answers.
+- Bad → good: "Line chart showing monthly sign-ups" → "Sign-ups per month, 2025". In a static report the title can state the finding ("Sign-ups doubled after the March launch"). A chart fed live data keeps a neutral title, because a finding in the title goes stale.
+- Detect: `(bar|line|pie|donut|area|scatter) (chart|graph|plot) (of|showing)`, `(each|every) (bar|point|dot|line|slice) (represents|shows)`, `hover (over|to see|for)`, `this (chart|graph) (shows|displays)`, and chart titles that are only Overview, Performance, Analytics, Statistics, Insights or Trends. Review question: "Which question does this chart answer?"
+- Exceptions: a tutorial that teaches a chart type, and an unfamiliar chart form that needs one line of reading help.

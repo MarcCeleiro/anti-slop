@@ -9,10 +9,10 @@ Examples of what it catches: boxes inside boxes, a thick coloured border on one 
 ```
 .claude-plugin/          plugin.json and marketplace.json (Claude Code plugin)
 skills/anti-slop/
-  SKILL.md               principles, workflow and the 20-item review checklist
+  SKILL.md               principles, workflow, editing guardrails and the 21-item review checklist
   references/
-    design.md            D-01 to D-60
-    writing.md           W-01 to W-44, language-independent
+    design.md            D-01 to D-62
+    writing.md           W-01 to W-45, language-independent
     writing-ca.md        Catalan (CA-xx)
     writing-es.md        Spanish (ES-xx)
     writing-en.md        English (EN-xx)
@@ -69,6 +69,16 @@ The skill reads two optional files and gives them priority over its own catalog:
 - `~/.claude/anti-slop.personal.md` for your own preferences across all projects (for example "never use semicolons" or "action labels in the imperative").
 - `.anti-slop.md` at the root of a project for that project's rules, such as a brand that uses uppercase labels on purpose. Inside the project it wins over the personal file.
 
+Two optional headings make the files easier to apply: `## Off` for rule IDs that do not apply, each with a reason, and `## Keep` for things that look like slop and are deliberate.
+
+```markdown
+## Off
+- D-13: the brand sets table headers in small capitals.
+
+## Keep
+- The source and licence note under every chart.
+```
+
 Keep personal data and client names in those files, not in the shared skill.
 
 ## Running the detector
@@ -103,7 +113,7 @@ These are real model runs and cost money.
 
 ## Attribution
 
-Several design rules are adapted from [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache License 2.0). Other ideas come from Anthropic's frontend-design skill and cookbook, the Wikipedia guide "Signs of AI writing", [stop-slop](https://github.com/hardikpandya/stop-slop) and [humanizer](https://github.com/blader/humanizer). Everything is reworded. See `NOTICE` and `skills/anti-slop/references/sources.md` for details.
+Several design rules are adapted from [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache License 2.0). Other ideas come from Anthropic's frontend-design skill and cookbook, the Wikipedia guide "Signs of AI writing", [stop-slop](https://github.com/hardikpandya/stop-slop), [humanizer](https://github.com/blader/humanizer), [unslop-ui](https://github.com/felipebasurto/unslop-ui) and [antislop](https://github.com/miqdadbadjuber/anti-slop). Everything is reworded. See `NOTICE` and `skills/anti-slop/references/sources.md` for details.
 
 ## Licence
 

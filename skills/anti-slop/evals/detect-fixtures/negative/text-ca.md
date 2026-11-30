@@ -19,3 +19,7 @@ Per renovar un préstec cal entrar al catàleg amb el carnet i triar el llibre, 
 ## Fons de la Biblioteca de Catalunya
 
 Des de l'app reps els avisos de retorn i hi veus els llibres que tens en préstec.
+
+## La biblioteca: horaris d'estiu
+
+Obrim de dilluns a divendres de nou a dues.

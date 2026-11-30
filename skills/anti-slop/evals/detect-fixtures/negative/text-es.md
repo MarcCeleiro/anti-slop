@@ -9,3 +9,7 @@ Cuando llueve, el museo cancela la visita al jardín y avisa por SMS a quien tie
 ¿Quieres cambiar la fecha? Puedes hacerlo hasta un día antes desde tu cuenta, sin coste.
 
 Hemos revisado el contrato y hemos encontrado dos cláusulas que conviene aclarar con el proveedor.
+
+## El proyecto: fases
+
+La obra empieza en marzo y termina en junio.

@@ -42,7 +42,7 @@ The catalogs in this skill are written in our own words. Where an entry follows 
 
 - https://github.com/felipebasurto/unslop-ui. Licence: MIT, copyright 2026 Felipe Basurto.
 - Adapted ideas: chart chrome, direct labels instead of legends and chart titles that name the chart type (D-61, D-62), the real-state test for badges, status dots and "Live" labels (D-47, D-48, D-54), side stripes drawn with inset shadows or pseudo-elements (D-03), arrows after link labels (D-45), count-up numbers and the cleanup after removing an animation (D-50), one quantity repeated inside a KPI tile (D-35), off-grid spacing and one-off alignment nudges (D-41, D-33), extra-heavy weights (D-15), placeholders that repeat the label (C-06), and the editing guardrails and `## Off` / `## Keep` sections in `SKILL.md`.
-- unslop-ui credits its writing list to the unslop skill in Lauren Tan's pstack (MIT) and its alignment rule to gridlines (MIT). Synonym cycling (W-45) traces back to that writing list.
+- unslop-ui credits its writing list to the unslop skill in Lauren Tan's pstack (MIT) and its motion checks to remove-animations by Emil Kowalski and its alignment rule to gridlines by pritamux (MIT). Synonym cycling (W-45) traces back to that writing list.
 
 ### antislop, by Miqdad Badjuber
 

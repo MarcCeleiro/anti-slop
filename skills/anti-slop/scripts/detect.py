@@ -209,7 +209,7 @@ DESIGN_LINE_RULES = [
     ("D-60", None, I(r"user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:\.0)?\b"), "Zoom disabled"),
     ("D-60", None, re.compile(r"""\bhref\s*=\s*(?:"#?"|'#?'|\{"#?"\})|javascript:void\(0\)|onClick=\{\(\)\s*=>\s*\{\s*\}\}"""), "Dead link or empty handler"),
     ("D-60", None, re.compile(r"<(?:div|span|li)\b[^>]*\bon[Cc]lick\s*="), "Click handler on a non-interactive element"),
-    ("D-50", None, re.compile(r"\b(?:CountUp|useCountUp|countup\.js|[Oo]dometer)\b|\bdata-count(?:-to)?="), "Number that counts up on load"),
+    ("D-50", "medium", re.compile(r"\b(?:CountUp|useCountUp|countup\.js|[Oo]dometer)\b|\bdata-count(?:-to)?="), "Number that counts up on load"),
     ("D-45", "low", re.compile(r"(?:→|->|›|»)\s*</(?:a|button|Button|Link)>"), "Arrow glyph after a link or button label"),
     ("D-45", "low", re.compile(r"\bimport\s*\{[^}]*\b(?:Sparkles?|Wand2?|WandSparkles|Bot|BrainCircuit)\b[^}]*\}\s*from\s*[\"'](?:lucide-react|@heroicons/react[^\"']*|react-icons[^\"']*|@phosphor-icons/react)"), "AI glyph icon imported"),
 ]
@@ -583,7 +583,8 @@ CALQUES = {
            ("ES-08", None, L(r"realiz\w+", r"efectu\w+", r"proced\w+ a", r"llevar a cabo", r"lleva a cabo", r"cuenta con", r"contamos con", r"dispone de", r"disponemos de", r"(?:envíe|envíen|enviar|envía|rellene) (?:el|la) mism[oa]"))],
     "en": [("EN-02", None, L(r"empower(?:s)? your", r"supercharge\w*", r"unleash(?:es)? the power", r"transform your (?:business|workflow|team)", r"revolutioniz\w+", r"best-in-class", r"world-class",
                               r"industry-leading", r"enterprise-grade", r"next-generation", r"next-gen", r"future-proof", r"mission-critical", r"trusted by leading", r"built for the modern", r"drive growth",
-                              r"(?:take|takes|taking) (?:it|your \w+) to the next level", r"AI-powered", r"effortless(?:ly)?", r"revolutionary")),
+                              r"(?:take|takes|taking) (?:it|your \w+) to the next level")),
+           ("EN-02", "medium", L(r"AI-powered", r"effortless(?:ly)?", r"revolutionary")),
            ("EN-03", None, L(r"picture this", r"imagine a world where", r"you might be wondering", r"we've all been there", r"sound familiar\?", r"let's be honest", r"real talk",
                               r"but that's not all", r"and it gets better", r"in an era of", r"read that again", r"let that sink in")),
            ("EN-11", None, L(r"(?:conduct|conducts|conducted|perform|performs|performed|carry out|carries out|carried out) (?:an? )?(?:analysis|evaluation|assessment|review|implementation|investigation) of",
@@ -609,7 +610,7 @@ DELTA = re.compile(r"(?<![\w])[+↑▲]\s?\d+(?:[.,]\d+)?\s?%\s+(?:this|vs\.?|fr
 GUESSED = L(r"(?:likely|probably|presumably) (?:founded|started|established|launched|built|created) in", r"is believed to have", r"little is known about", r"(?:specific )?details are (?:limited|scarce)")
 CHART_TALK = L(r"(?:bar|line|pie|donut|area|scatter|column) (?:chart|graph|plot) (?:of|showing)", r"(?:each|every) (?:bar|point|dot|line|slice|column) (?:represents|shows)",
                r"hover (?:over|to see|for)", r"this (?:chart|graph|plot) (?:shows|displays)")
-TEASER = re.compile(r"^(?:the|beyond|why|how|unlocking|unleashing|demystifying|rethinking|inside|behind|meet|more than|from|el|la|els|les|lo|más allá|més enllà|por qué|per què|cómo|com)\b", re.I)
+TEASER = re.compile(r"^(?:the (?:silent|hidden|real|secret|art|anatomy|future|truth|elephant|power|magic|missing)|beyond|unlocking|unleashing|demystifying|rethinking|inside|behind|more than|más allá|més enllà)\b", re.I)
 CAPS_RUN = re.compile(r"(?<![\w])[A-ZÀ-Ý][A-ZÀ-Ý'’]+(?:\s+[A-ZÀ-Ý][A-ZÀ-Ý'’]+){2,}(?![\w])")
 COUNT_TITLE = L(r"[1-9]\d?\s+(?:more\s+|més\s+|más\s+)?(?:things?|tips?|ways?|reasons?|keys?|secrets|facts|coses?|cosa|consells?|maneres|motius|claus|cosas?|consejos?|formas|razones|claves?)",
                 r"1 cosa més", r"1 more thing", r"una cosa més")
@@ -774,8 +775,9 @@ def check_text(u: Unit, lang, add, file_lang):
         add("D-62", u.line, "Chart text that explains how to read the chart", m.group(0))
     if u.kind != "heading":
         m = CAPS_RUN.search(plain)
-        if m:
-            add("W-37", u.line, "Phrase in capitals used as emphasis", m.group(0))
+        letters = [c for c in plain if c.isalpha()]
+        if m and sum(c.isupper() for c in letters) < 0.5 * len(letters):
+            add("W-37", u.line, "Phrase in capitals used as emphasis", m.group(0), "low")
     if GENERIC_UI.match(plain.strip()):
         add("EN-09", u.line, "Generic UI string", plain)
     if u.kind == "para":

@@ -11,3 +11,7 @@ Builds on the main branch still fail about once a week because of two flaky test
 Teams in the EU and UK move to the new runners in March. The chart below plots build time per week since January, with the cache switched on in week six.
 
 No invoices this month. Invoices appear here once a client pays.
+
+## The API: authentication
+
+Every request carries a token that expires after one hour.

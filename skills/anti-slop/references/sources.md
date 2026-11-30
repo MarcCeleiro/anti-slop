@@ -38,6 +38,18 @@ The catalogs in this skill are written in our own words. Where an entry follows 
 - https://github.com/blader/humanizer. Licence: MIT, copyright 2025 Siqi Chen.
 - Adapted ideas: grouping AI-writing tells into content, language, style and communication patterns, and the instruction to rewrite rather than only list problems.
 
+### unslop-ui, by Felipe Basurto
+
+- https://github.com/felipebasurto/unslop-ui. Licence: MIT, copyright 2026 Felipe Basurto.
+- Adapted ideas: chart chrome, direct labels instead of legends and chart titles that name the chart type (D-61, D-62), the real-state test for badges, status dots and "Live" labels (D-47, D-48, D-54), side stripes drawn with inset shadows or pseudo-elements (D-03), arrows after link labels (D-45), count-up numbers and the cleanup after removing an animation (D-50), one quantity repeated inside a KPI tile (D-35), off-grid spacing and one-off alignment nudges (D-41, D-33), extra-heavy weights (D-15), placeholders that repeat the label (C-06), and the editing guardrails and `## Off` / `## Keep` sections in `SKILL.md`.
+- unslop-ui credits its writing list to the unslop skill in Lauren Tan's pstack (MIT) and its alignment rule to gridlines (MIT). Synonym cycling (W-45) traces back to that writing list.
+
+### antislop, by Miqdad Badjuber
+
+- https://github.com/miqdadbadjuber/anti-slop. Licence: MIT, copyright 2026 Miqdad Badjuber.
+- Adapted ideas: colon-reveal headings (W-31), hidden actors and products given a mind (W-08), anaphora stacks and one-sentence posts (W-03), the two-sentence straw man (W-13), coaching lines and send-offs (W-17), escalation tails (W-26), reflexive concession (W-28), capitals as emphasis (W-37), staged openers (EN-03), English bureaucratic verbs and padded phrases (EN-11), empty and loading states (EN-09), guessed facts and unbacked deltas (C-01), the audience sweep (C-03), the pill eyebrow (D-12), bento and template pricing (D-34), the fake terminal (D-49), AI glyph icons (D-45), dead controls (D-60) and charts without a question (D-62), plus several word lists in `writing-en.md`.
+- None of the reference files that repository marks as adapted from addyosmani/web-quality-skills were used.
+
 ## Language references
 
 - Catalan: Institut d'Estudis Catalans (https://www.iec.cat), Optimot (https://aplicacions.llengua.gencat.cat/llc/AppJava/index.html), ésAdir (https://esadir.cat).
@@ -47,5 +59,5 @@ No public catalog of AI-writing tells exists for Catalan or Spanish. The CA-xx a
 
 ## Other influences
 
-- Public anti-slop design checklists consulted for coverage: impeccable.style/slop, unslop-ui, and essays on generic AI design from design studios. No text from them is reused.
+- Public anti-slop design checklists consulted for coverage: impeccable.style/slop and essays on generic AI design from design studios. No text from them is reused.
 - Nielsen's usability heuristics, Bringhurst's *The Elements of Typographic Style* and WCAG 2.2 for the baseline checks in D-11, D-18, D-26 and D-60.

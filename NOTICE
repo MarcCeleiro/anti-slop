@@ -12,3 +12,8 @@ It also adapts ideas from the Anthropic frontend-design skill
 (MIT License, Copyright Anthropic), stop-slop by Hardik Pandya
 (MIT License), humanizer by Siqi Chen (MIT License) and the Wikipedia
 guide "Signs of AI writing" (CC BY-SA 4.0, reformulated, no text copied).
+
+Version 1.2.0 adapts further ideas, reworded with no text copied, from
+unslop-ui by Felipe Basurto (MIT License, Copyright 2026 Felipe Basurto)
+and antislop by Miqdad Badjuber (MIT License, Copyright 2026 Miqdad
+Badjuber). See skills/anti-slop/references/sources.md.

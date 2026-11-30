@@ -8,11 +8,11 @@ None of these signs proves anything alone. Plain, careful human writing also use
 
 ## Contents
 
-1. Sentence construction: W-01 to W-07
+1. Sentence construction: W-01 to W-08
 2. Punctuation and rhetorical tics: W-10 to W-19
 3. Voice and filler: W-20 to W-29
 4. Headings and format: W-30 to W-39
-5. Language and register: W-40 to W-44
+5. Language and register: W-40 to W-45
 
 ## 1. Sentence construction
 
@@ -36,10 +36,10 @@ These are the most frequent problems and the first thing to check.
 
 ### W-03 · Choppy chain · high
 
-- What: a run of short sentences with no connectors between them, so the text advances in jolts. "We tested it. It works. It is fast. You will like it."
+- What: a run of short sentences with no connectors between them, so the text advances in jolts. "We tested it. It works. It is fast. You will like it." Two longer relatives: a stack of three or more sentences that open with the same words ("You get… You get… You get…"), and the social-post layout where every sentence is its own paragraph.
 - Why: models overcorrect long sentences into staccato. The logic between the ideas disappears and the tone becomes curt or dramatic.
 - Bad → good: "The library opens at nine. Not on Saturdays. The café does." → "The library opens at nine on weekdays and is closed on Saturdays, but the café is open every day."
-- Detect: three or more consecutive sentences of six words or fewer in the same paragraph.
+- Detect: three or more consecutive sentences of six words or fewer in the same paragraph. Three or more consecutive sentences that share their first two words. Five or more one-sentence paragraphs in a row.
 - Exceptions: instructions where each step is a sentence, deliberate rhythm used once for effect.
 
 ### W-04 · Missing or wrong connector · high
@@ -74,6 +74,14 @@ These are the most frequent problems and the first thing to check.
 - Detect: sentences that open with a participle or gerund followed by a subject that cannot perform it.
 - Exceptions: none.
 
+### W-08 · Hidden actor · medium
+
+- What: a passive that drops an actor the writer knows ("Mistakes were made", "The decision was taken to close the office"), and a product or abstraction given a mind ("The dashboard understands what you need", "The data wants to tell a story").
+- Why: the reader cannot tell who did what or who to ask. A tool that "knows" or "decides" claims more than it does.
+- Bad → good: "The price was raised in March." → "We raised the price in March." "The app anticipates your needs." → "The app suggests the next delivery date from your last three orders."
+- Detect: a product, tool, system or data noun followed by understands, knows, decides, wants, believes, cares or anticipates. Three or more passives without an agent in one paragraph. For Catalan and Spanish see also CA-02 and ES-02.
+- Exceptions: an actor that is unknown or does not matter ("The bridge was built in 1952"), and scientific method sections that use the passive by convention.
+
 ## 2. Punctuation and rhetorical tics
 
 ### W-10 · Semicolon as style · high
@@ -102,10 +110,10 @@ These are the most frequent problems and the first thing to check.
 
 ### W-13 · Negative parallelism · high
 
-- What: "It's not X, it's Y", "not only X but also Y", "not just X, but Y", "no X, no Y, just Z", "Y rather than X" as a framing device.
+- What: "It's not X, it's Y", "not only X but also Y", "not just X, but Y", "no X, no Y, just Z", "Y rather than X" as a framing device. The two-sentence form invents a group to contradict: "Most people think X. The reality is Y."
 - Why: it argues with a claim nobody made. It is one of the most repeated generated structures in every language.
 - Bad → good: "It's not just an app, it's a new way to look after your garden." → "The app reminds you when to water each plant."
-- Detect: the regex families in `detect.py` for each language (`not (just|only) … but`, `no és … és`, `no solo … sino`).
+- Detect: the regex families in `detect.py` for each language (`not (just|only) … but`, `no és … és`, `no solo … sino`). Openers such as "most people think", "contrary to popular belief", "the reality is".
 - Exceptions: a real correction of a real misunderstanding ("It is not free. It costs 5 € per month.").
 
 ### W-14 · Bold-label bullets · medium
@@ -134,7 +142,7 @@ These are the most frequent problems and the first thing to check.
 
 ### W-17 · Punchline closer · medium
 
-- What: a short, quotable line at the end of a paragraph that restates it as a maxim ("And that makes all the difference." "Simple as that.").
+- What: a short, quotable line at the end of a paragraph that restates it as a maxim ("And that makes all the difference." "Simple as that."). The same slot holds coaching lines ("Read that again." "Let that sink in."), upbeat send-offs ("The future looks bright.") and "X is the language of Y" aphorisms.
 - Why: it is an ending formula. It adds nothing and sounds like an advert.
 - Bad → good: delete it. If the paragraph needs a conclusion, make it concrete.
 - Detect: final sentences of six words or fewer that contain no new information.
@@ -146,7 +154,7 @@ These are the most frequent problems and the first thing to check.
 - Why: one caveat where a reader could misread the data is precision. A caveat on every line is a tic: it argues with objections nobody raised, buries the caveats that matter and makes the page sound defensive.
 - Bad → good: "Average wait at each clinic. Estimated, not measured." → keep the caveat only where a wrong reading is likely and costly, and state it once in the methods note.
 - Detect: sentences that end in a comma plus "not", "never" or "no" and a short noun phrase (`, not a…`, `, no una…`, `, mai un…`, `, no un…`, `, nunca…`). Three or more in a file is the signal.
-- Exceptions: legal and safety notices, a single methodological warning next to the figure it qualifies.
+- Exceptions: legal and safety notices, a single methodological warning next to the figure it qualifies. Notes on source, date, licence, coverage and method under a figure, map or chart are information the reader needs. Rewrite them if they read badly, but never remove them as caveats.
 
 ### W-19 · Quotation marks as habit · high
 
@@ -208,7 +216,7 @@ These are the most frequent problems and the first thing to check.
 
 ### W-26 · Signposting · medium
 
-- What: announcing what the text is about to do ("Let's dive in", "Here's what you need to know", "Below we explain", "Let's take a look").
+- What: announcing what the text is about to do ("Let's dive in", "Here's what you need to know", "Below we explain", "Let's take a look"). Also the escalation tail that promises more instead of saying it ("But that's not all." "And it gets better.").
 - Why: it delays the content and is a chatbot habit.
 - Bad → good: "Let's take a closer look at the results." → present the results.
 - Detect: per-language lists.
@@ -224,7 +232,7 @@ These are the most frequent problems and the first thing to check.
 
 ### W-28 · Hedging and stacked qualifiers · low
 
-- What: "might potentially", "could possibly", "it is important to note that", "generally speaking", several qualifiers in one sentence.
+- What: "might potentially", "could possibly", "it is important to note that", "generally speaking", several qualifiers in one sentence. Also the reflexive concession, a clause of balance that names no real exception ("Every situation is different." "There is no one-size-fits-all answer.").
 - Why: it makes every claim weak and adds length.
 - Bad → good: "It may potentially help to improve performance in some cases." → "It cuts load time on mobile by about a third."
 - Detect: per-language lists of hedges.
@@ -251,10 +259,10 @@ These are the most frequent problems and the first thing to check.
 
 ### W-31 · Slogan heading · high
 
-- What: section titles written as a punchline or a sentence ("Everything you need is already here", "What your team gains with…", "Built for what's next").
+- What: section titles written as a punchline or a sentence ("Everything you need is already here", "What your team gains with…", "Built for what's next"). A short variant is the colon reveal, a teaser and a colon before the real topic ("The silent killer: slow builds", "Beyond the dashboard: rethinking analytics").
 - Why: headings are for scanning. A slogan hides the topic and sounds like an advert.
 - Bad → good: "What your team gains with the new tool" → "Benefits". "Everything is ready" → "Project status". Card and column subtitles follow the same rule: the topic in two or three words ("Delivery times", "Payment options"), not a verdict ("Slower than it should be", "Ready to go").
-- Detect: headings of more than six words, headings with a finite verb, headings ending in an ellipsis or exclamation mark. Review question: "Could this heading be a short noun label?"
+- Detect: headings of more than six words, headings with a finite verb, headings ending in an ellipsis or exclamation mark, headings with a colon after a short teaser. Review question: "Could this heading be a short noun label?"
 - Exceptions: article headlines and marketing hero lines, which can be sentences when written on purpose. Even there, avoid the empty grandiose slogan and the bare category label; describe what is offered. Two hero formulas to avoid in particular: the split of roles ("You dream it. We build it.") and the imperative chain ("Find a plan, compare it and switch today.").
 
 ### W-32 · Title Case where the language uses sentence case · medium
@@ -299,10 +307,10 @@ These are the most frequent problems and the first thing to check.
 
 ### W-37 · Scattered bold · medium
 
-- What: several bold phrases per paragraph, bold on random key terms, bold in navigation and labels.
+- What: several bold phrases per paragraph, bold on random key terms, bold in navigation and labels. Whole phrases in capitals to shout inside a sentence ("this is NOT A DRILL") are the same habit.
 - Why: emphasis everywhere is emphasis nowhere and the page looks spotty.
 - Bad → good: four bold fragments in a paragraph → none, or one for the single thing the reader must not miss.
-- Detect: paragraphs with two or more bold spans, or bold in more than a third of paragraphs.
+- Detect: paragraphs with two or more bold spans, or bold in more than a third of paragraphs. Three or more consecutive words in capitals in running text.
 - Exceptions: reference documents where defined terms are bold once.
 
 ### W-38 · Decorative emoji · medium
@@ -362,3 +370,11 @@ These are the most frequent problems and the first thing to check.
 - Bad → good: remove them all before delivery.
 - Detect: lists in `detect.py`.
 - Exceptions: none.
+
+### W-45 · One thing, several names · medium
+
+- What: the same object called by different names to avoid repeating a word ("workspace", "project", "space"), or the same action labelled two ways ("Delete" and "Remove", "Sign in" and "Log in").
+- Why: in prose it is elegant variation. In an interface, documentation or a contract the reader assumes that two names mean two things and goes looking for the difference.
+- Bad → good: "Create a workspace. Your project will appear in the sidebar, and you can invite people to the space." → "Create a workspace. It appears in the sidebar, and you can invite people to it."
+- Detect: review question: "Does each noun name a different thing?" In a product, list the names used for each object and action and keep one.
+- Exceptions: literary prose, and a deliberate distinction between two real objects.

@@ -52,6 +52,7 @@ RULES = {
     "D-12": ("high", "Eyebrow above heading"),
     "D-13": ("medium", "Small tracked uppercase label"),
     "D-14": ("medium", "Letter-spacing added"),
+    "D-15": ("low", "Extra-heavy weight"),
     "D-16": ("medium", "Monospace as costume"),
     "D-20": ("high", "AI palette gradient"),
     "D-21": ("high", "Gradient text"),
@@ -64,6 +65,7 @@ RULES = {
     "D-45": ("high", "Emoji as icon"),
     "D-46": ("medium", "Icon in a tinted circle"),
     "D-47": ("medium", "Badge and pill soup"),
+    "D-49": ("medium", "Fake terminal window"),
     "D-50": ("high", "Entrance animation"),
     "D-51": ("medium", "Bounce or elastic easing"),
     "D-52": ("low", "Hover that moves or scales"),
@@ -72,6 +74,7 @@ RULES = {
     "D-56": ("medium", "Motion without reduced-motion alternative"),
     "D-58": ("medium", "Cursor and scroll gimmicks"),
     "D-60": ("medium", "Broken basics"),
+    "D-62": ("medium", "Chart title or reading instruction"),
     # writing
     "W-01": ("high", "Comma splice"),
     "W-03": ("medium", "Choppy chain of short sentences"),
@@ -97,10 +100,12 @@ RULES = {
     "W-43": ("medium", "Participle tail"),
     "W-44": ("high", "Chatbot residue"),
     "EN-02": ("high", "Marketing buzzword"),
+    "EN-03": ("medium", "Staged opener or coaching line"),
     "EN-04": ("low", "Intensifier adverbs"),
     "EN-05": ("medium", "Significance inflation"),
     "EN-06": ("medium", "Vague attribution"),
     "EN-09": ("medium", "Generic UI string"),
+    "EN-11": ("low", "Bureaucratic verb or padded phrase"),
     "CA-02": ("high", "Calque from English (ca)"),
     "CA-03": ("medium", "Calque from Spanish (ca)"),
     "CA-04": ("medium", "Gerund of posteriority (ca)"),
@@ -114,6 +119,7 @@ RULES = {
     # content
     "C-01": ("medium", "Unsourced number"),
     "C-02": ("high", "Placeholder person or company"),
+    "C-03": ("medium", "Audience sweep"),
     "C-04": ("medium", "Repeated generic CTA"),
     "C-07": ("high", "Internal note in public text"),
     "C-12": ("high", "Placeholder left in"),
@@ -165,6 +171,8 @@ DESIGN_LINE_RULES = [
     ("D-03", None, re.compile(r"border-" + SIDE + r"-width\s*:\s*(?:[2-9]|\d{2,})px"), "Thick border on one side only"),
     ("D-03", None, re.compile(r"(?<![\w-])border-(?:l|r|s|e)-(?:2|4|8|\[\d+px\])(?![\w-])"), "Tailwind side stripe"),
     ("D-03", "low", re.compile(r"(?<![\w:-])border-(?:t|b)-(?:4|8|\[\d+px\])(?![\w-])"), "Thick top or bottom accent border"),
+    ("D-03", None, re.compile(r"shadow-\[inset_-?[2-9]px_0"), "Side stripe drawn with an inset shadow"),
+    ("D-03", None, I(r"box-shadow\s*:\s*inset\s+-?[2-9]px\s+0(?:px)?\s+0"), "Side stripe drawn with an inset shadow"),
     ("D-20", None, re.compile(r"from-(?:purple|violet|indigo|fuchsia)-\d{2,3}.*?to-(?:blue|cyan|sky|pink|indigo|violet|purple|fuchsia)-\d{2,3}"), "Purple/blue/pink gradient"),
     ("D-20", None, I(r"(?:linear|radial)-gradient\([^)]*#(?:8b5cf6|7c3aed|6366f1|a855f7|9333ea|4f46e5|ec4899|d946ef|6d28d9)"), "Purple/indigo gradient"),
     ("D-21", None, re.compile(r"^(?=.*\bbg-clip-text\b)(?=.*\btext-transparent\b)"), "Gradient text"),
@@ -180,6 +188,7 @@ DESIGN_LINE_RULES = [
     ("D-13", None, re.compile(r"^(?=.*(?<![\w-])uppercase(?![\w-]))(?=.*(?<![\w-])tracking-(?:wide|wider|widest|\[))(?=.*(?<![\w-])text-(?:xs|\[1[01]px\]|\[0\.[67]\d*rem\])(?![\w-]))"), "Small tracked uppercase label"),
     ("D-14", None, I(r"letter-spacing\s*:\s*(?!normal|0(?:px|em|rem)?\s*[;}!]|0\s*$|inherit|initial|unset)[-\d.]"), "Letter-spacing set"),
     ("D-14", None, re.compile(r"(?<![\w-])tracking-(?:tighter|tight|wide|wider|widest|\[[^\]]+\])(?![\w-])"), "Tailwind tracking"),
+    ("D-15", None, I(r"(?<![\w-])font-(?:extrabold|black)(?![\w-])|font-weight\s*:\s*(?:800|900)\b"), "Weight 800 or 900"),
     ("D-16", None, re.compile(r"^(?=.*(?<![\w-])font-mono(?![\w-]))(?=.*(?<![\w-])(?:uppercase|text-xs)(?![\w-]))"), "Monospace small label"),
     ("D-23", None, I(r"(?:^|[;{\s])(?:color|background(?:-color)?)\s*:\s*#000(?:000)?\b"), "Pure black"),
     ("D-24", None, I(r"#(?:f4f1ea|faf7f2|f5f0e8|fdfbf7|f7f3ed|fbf8f3|f5f1e8|faf6f0)\b"), "Cream background preset"),
@@ -198,6 +207,11 @@ DESIGN_LINE_RULES = [
     ("D-58", None, I(r"(?:\.|class(?:Name)?\s*=\s*[\"'][^\"']*?)(?<![\w-])(?:custom-cursor|cursor-(?:dot|follower|ring|outline)|scroll-progress|reading-progress)(?![\w-])"), "Custom cursor or progress bar"),
     ("D-58", None, re.compile(r"(?:^|[}\s,])\.cursor\s*\{[^}]*position\s*:\s*fixed"), "Custom cursor element"),
     ("D-60", None, I(r"user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:\.0)?\b"), "Zoom disabled"),
+    ("D-60", None, re.compile(r"""\bhref\s*=\s*(?:"#?"|'#?'|\{"#?"\})|javascript:void\(0\)|onClick=\{\(\)\s*=>\s*\{\s*\}\}"""), "Dead link or empty handler"),
+    ("D-60", None, re.compile(r"<(?:div|span|li)\b[^>]*\bon[Cc]lick\s*="), "Click handler on a non-interactive element"),
+    ("D-50", None, re.compile(r"\b(?:CountUp|useCountUp|countup\.js|[Oo]dometer)\b|\bdata-count(?:-to)?="), "Number that counts up on load"),
+    ("D-45", "low", re.compile(r"(?:→|->|›|»)\s*</(?:a|button|Button|Link)>"), "Arrow glyph after a link or button label"),
+    ("D-45", "low", re.compile(r"\bimport\s*\{[^}]*\b(?:Sparkles?|Wand2?|WandSparkles|Bot|BrainCircuit)\b[^}]*\}\s*from\s*[\"'](?:lucide-react|@heroicons/react[^\"']*|react-icons[^\"']*|@phosphor-icons/react)"), "AI glyph icon imported"),
 ]
 
 class LineIndex:
@@ -312,6 +326,10 @@ def design_checks(path: str, text: str, lines: list[str], is_style: bool, add):
         add("D-06", 1, f"{radius_big} large radii: one radius on everything", "")
     if clip_shapes > 12:
         add("D-06", 1, f"{clip_shapes} clip-path shapes: one signature shape on everything", "")
+    lights = {m.lower() for m in re.findall(r"#(?:ff5f5[67]|ffbd2e|febc2e|27c93f|28c840)\b", text, re.I)}
+    if len(lights) >= 2:
+        line = next((i for i, l in enumerate(lines, 1) if re.search(r"#(?:ff5f5[67]|ffbd2e|febc2e|27c93f|28c840)\b", l, re.I)), 1)
+        add("D-49", line, "Window-dot colours of a fake terminal", lines[line - 1])
     if badges > 6:
         add("D-47", 1, f"{badges} pill badges in one file", "")
     if is_style:
@@ -565,10 +583,17 @@ CALQUES = {
            ("ES-08", None, L(r"realiz\w+", r"efectu\w+", r"proced\w+ a", r"llevar a cabo", r"lleva a cabo", r"cuenta con", r"contamos con", r"dispone de", r"disponemos de", r"(?:envíe|envíen|enviar|envía|rellene) (?:el|la) mism[oa]"))],
     "en": [("EN-02", None, L(r"empower(?:s)? your", r"supercharge\w*", r"unleash(?:es)? the power", r"transform your (?:business|workflow|team)", r"revolutioniz\w+", r"best-in-class", r"world-class",
                               r"industry-leading", r"enterprise-grade", r"next-generation", r"next-gen", r"future-proof", r"mission-critical", r"trusted by leading", r"built for the modern", r"drive growth",
-                              r"(?:take|takes|taking) (?:it|your \w+) to the next level")),
+                              r"(?:take|takes|taking) (?:it|your \w+) to the next level", r"AI-powered", r"effortless(?:ly)?", r"revolutionary")),
+           ("EN-03", None, L(r"picture this", r"imagine a world where", r"you might be wondering", r"we've all been there", r"sound familiar\?", r"let's be honest", r"real talk",
+                              r"but that's not all", r"and it gets better", r"in an era of", r"read that again", r"let that sink in")),
+           ("EN-11", None, L(r"(?:conduct|conducts|conducted|perform|performs|performed|carry out|carries out|carried out) (?:an? )?(?:analysis|evaluation|assessment|review|implementation|investigation) of",
+                              r"provide assistance (?:with|to)", r"give consideration to", r"in order to", r"due to the fact that", r"at this point in time", r"in the event that",
+                              r"for the purpose of", r"with regard to", r"prior to", r"utili[sz](?:e|es|ed|ing)")),
+           ("C-03", None, L(r"whether you(?:'re| are) [^,.]{2,40} or", r"and everything in between", r"from (?:startups|small businesses|freelancers) to (?:enterprises?|large companies|global brands)",
+                              r"(?:teams|businesses|companies) of all sizes", r"no matter (?:your|the size|what)")),
            ("EN-05", None, L(r"stands? as a testament", r"plays? a (?:pivotal|crucial|key|vital) role", r"underscores? the importance", r"marks? a turning point", r"sets? the stage for",
-                              r"indelible mark", r"deeply rooted in", r"reflects? a broader trend", r"a rich tapestry")),
-           ("EN-06", None, L(r"experts (?:say|agree|believe)", r"studies (?:show|suggest|have shown)", r"research (?:shows|suggests)", r"industry reports suggest", r"observers have noted", r"many believe"))],
+                              r"indelible mark", r"deeply rooted in", r"reflects? a broader trend", r"a rich tapestry", r"a new era of", r"ushering in")),
+           ("EN-06", None, L(r"experts (?:say|agree|believe)", r"studies (?:show|suggest|have shown)", r"research (?:shows|suggests)", r"industry reports suggest", r"observers have noted", r"many believe", r"most people (?:think|believe|assume)", r"conventional wisdom (?:says|holds)", r"contrary to popular belief"))],
 }
 RESIDUE = L(r"as an AI(?: language model)?", r"as a large language model", r"(?:I )?hope this helps", r"certainly!", r"great question!?", r"knowledge cutoff", r"\[insert [^\]]+\]",
             r"com a model de llenguatge", r"espero que (?:t'|us )?(?:sigui útil|ajudi)", r"com a intel·ligència artificial", r"como modelo de lenguaje", r"espero que (?:te|os) (?:sirva|ayude)",
@@ -580,13 +605,19 @@ PLACEHOLDER = L(r"lorem ipsum", r"\[(?:your|tu|el teu|la teva|insert|inserta|ins
 FAKE_NAMES = L(r"Acme(?: Corp| Inc)?", r"Globex", r"Initech", r"John Doe", r"Jane Doe", r"Jane Smith", r"John Smith", r"Sarah Chen", r"Alex Johnson", r"Lorem Corp", r"Emily Chen", r"Michael Chen")
 NUMBERS = L(r"\d{1,3}(?:[.,]\d{3})*\s?\+\s+(?:happy |satisfied )?(?:customers|users|teams|clients|companies|businesses|clientes|usuarios|empresas|usuaris|empreses)",
             r"\d{2,3}\s?%\s+(?:satisfaction|satisfacción|satisfacció|of (?:our )?(?:customers|users))", r"\d+(?:\.\d+)?x (?:faster|more|better|más|més)", r"trusted by \d")
+DELTA = re.compile(r"(?<![\w])[+↑▲]\s?\d+(?:[.,]\d+)?\s?%\s+(?:this|vs\.?|from|since)\s+(?:week|month|year|last)", re.I)
+GUESSED = L(r"(?:likely|probably|presumably) (?:founded|started|established|launched|built|created) in", r"is believed to have", r"little is known about", r"(?:specific )?details are (?:limited|scarce)")
+CHART_TALK = L(r"(?:bar|line|pie|donut|area|scatter|column) (?:chart|graph|plot) (?:of|showing)", r"(?:each|every) (?:bar|point|dot|line|slice|column) (?:represents|shows)",
+               r"hover (?:over|to see|for)", r"this (?:chart|graph|plot) (?:shows|displays)")
+TEASER = re.compile(r"^(?:the|beyond|why|how|unlocking|unleashing|demystifying|rethinking|inside|behind|meet|more than|from|el|la|els|les|lo|más allá|més enllà|por qué|per què|cómo|com)\b", re.I)
+CAPS_RUN = re.compile(r"(?<![\w])[A-ZÀ-Ý][A-ZÀ-Ý'’]+(?:\s+[A-ZÀ-Ý][A-ZÀ-Ý'’]+){2,}(?![\w])")
 COUNT_TITLE = L(r"[1-9]\d?\s+(?:more\s+|més\s+|más\s+)?(?:things?|tips?|ways?|reasons?|keys?|secrets|facts|coses?|cosa|consells?|maneres|motius|claus|cosas?|consejos?|formas|razones|claves?)",
                 r"1 cosa més", r"1 more thing", r"una cosa més")
 GENERIC_HEAD = re.compile(r"^(?:key takeaways|key points|key features|things to (?:keep in mind|consider|know)|final thoughts|additional considerations|important information|why choose us|our values|the bottom line|in a nutshell|"
                           r"coses a tenir en compte|aspectes clau|punts clau|conclusions finals|consideracions addicionals|informació important|per què triar-nos|els nostres valors|en poques paraules|"
                           r"cosas a tener en cuenta|aspectos clave|puntos clave|conclusiones finales|consideraciones adicionales|información importante|por qué elegirnos|nuestros valores|en pocas palabras)\b", re.I)
 DISTRIBUTIVE = re.compile(r"\b(?:cadascun|cadascuna|cadascú|each|cada uno|cada una|cada un)\b|\b(\w+) (?:by|a|per|rere|tras) \1\b|\b(?:step by step|one by one|una per una|un per un|pas a pas|paso a paso|uno a uno|una a una|uno por uno|una por una)\b", re.I)
-GENERIC_UI = re.compile(r"^(?:submit|click here|learn more|read more|oops!?.*|uh-oh!?.*|something went wrong!?)$", re.I)
+GENERIC_UI = re.compile(r"^(?:submit|click here|learn more|read more|oops!?.*|uh-oh!?.*|something went wrong!?|no data(?: available)?\.?|no results(?: found)?\.?|nothing (?:here|to show)(?: yet)?\.?|an error (?:has )?occurred\.?|loading(?:\.{3}|…)?)$", re.I)
 CTA = re.compile(r"^(?:learn more|get started|read more|find out more|discover more|saber más|leer más|descubre más|més informació|llegir més|descobreix-ho|descobreix més|veure més|ver más)\s*[→›>]?$", re.I)
 LOWER_OK = {
     "ca": set("i o a e de del dels d en el la els les l al als per amb que un una uns unes sobre entre sense fins com".split()),
@@ -623,6 +654,11 @@ def check_heading(u: Unit, lang, add):
         add("W-31", u.line, f"{wc}-word heading reads as a sentence or slogan", t)
     elif re.match(r"^(?:qué|què|per què|por qué|what|why|how|cómo|com)\s+\w+", tl, re.I) and not tl.endswith("?") and wc >= 4:
         add("W-31", u.line, "Question-shaped slogan heading", t)
+    if ":" in tl and not tl.endswith(":"):
+        head, tail = tl.split(":", 1)
+        hw, tw2 = words(head), words(tail)
+        if 2 <= len(hw) <= 5 and tw2 and not re.search(r"\d", head) and TEASER.match(head.strip()):
+            add("W-31", u.line, "Colon-reveal heading: name the topic", t)
     if GENERIC_HEAD.match(tl):
         add("W-34", u.line, "Generic heading", t)
     if COUNT_TITLE.search(tl):
@@ -727,9 +763,19 @@ def check_text(u: Unit, lang, add, file_lang):
     m = FAKE_NAMES.search(plain)
     if m:
         add("C-02", u.line, "Placeholder name", m.group(0))
-    m = NUMBERS.search(plain)
+    m = NUMBERS.search(plain) or DELTA.search(plain)
     if m:
         add("C-01", u.line, "Number that needs a source", m.group(0))
+    m = GUESSED.search(plain)
+    if m:
+        add("C-01", u.line, "Guessed fact presented as knowledge", m.group(0))
+    m = CHART_TALK.search(plain)
+    if m:
+        add("D-62", u.line, "Chart text that explains how to read the chart", m.group(0))
+    if u.kind != "heading":
+        m = CAPS_RUN.search(plain)
+        if m:
+            add("W-37", u.line, "Phrase in capitals used as emphasis", m.group(0))
     if GENERIC_UI.match(plain.strip()):
         add("EN-09", u.line, "Generic UI string", plain)
     if u.kind == "para":
@@ -739,6 +785,11 @@ def check_text(u: Unit, lang, add, file_lang):
             run = run + 1 if len(words(s)) <= 6 else 0
             if run >= 3 and len(ss) >= 3:
                 add("W-03", u.line, "Three or more very short sentences in a row", plain)
+                break
+        firsts = [" ".join(words(s.lower())[:2]) for s in ss]
+        for i in range(len(firsts) - 2):
+            if len(firsts[i].split()) == 2 and firsts[i] == firsts[i + 1] == firsts[i + 2]:
+                add("W-03", u.line, "Three sentences in a row open with the same words", plain)
                 break
 
 

@@ -27,6 +27,10 @@ Public lists of AI-writing tells exist mostly for English. The Catalan entries b
 | W-32 title case | «Preguntes Freqüents» | «Preguntes freqüents» |
 | W-33 numeral count | «2 coses a saber abans de la visita» | «El museu tanca abans els divendres» (diu quina és la cosa) |
 | W-40 calque | «Això fa sentit» | «Això té sentit» |
+| W-45 glue coordination | «El servidor ja té el correu, i la web pesa poc.» · «Ara el posa el proveïdor, i en sortir-ne n'heu de tenir un de propi.» | «La web pesa poc i cap al servidor que ja té el correu.» · «En sortir del proveïdor, n'heu de tenir un de propi.» |
+| W-46 reflex justification | «Projecte a la UE, perquè hi ha dades personals. Límit de despesa desactivat, perquè no s'aturi. Alertes, de manera que…» | Una raó on el lector la demanaria, i prou. |
+| W-47 minimizers | «Si tanca, només cal canviar la clau, sense tocar la resta.» · «Els usuaris hi entraran com sempre.» | «Un canvi de proveïdor vol dir canviar una clau.» |
+| W-48 borrowed subject | «Calculat per a 500 visitants…» · «Fa servir els plans més petits…» | «Els imports suposen 500 visitants al dia.» · «Aquesta opció fa servir els plans més petits…» |
 
 ## Catalan-specific patterns
 

@@ -12,11 +12,11 @@ skills/anti-slop/
   SKILL.md               principles, workflow and the 20-item review checklist
   references/
     design.md            D-01 to D-60
-    writing.md           W-01 to W-44, language-independent
+    writing.md           W-01 to W-48, language-independent
     writing-ca.md        Catalan (CA-xx)
     writing-es.md        Spanish (ES-xx)
     writing-en.md        English (EN-xx)
-    content.md           C-01 to C-15
+    content.md           C-01 to C-16
     sources.md           attribution
   scripts/
     detect.py            heuristic detector, standard library only

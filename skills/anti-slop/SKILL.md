@@ -76,6 +76,8 @@ The most frequent and most damaging patterns come first. IDs point to the catalo
 19. Emoji (D-45, W-38). No emoji used as icons in UI or as decoration in headings and bullets.
 20. Bold and bullets (W-14, W-35, W-37). No "**Label:** fragment" bullet lists, no bullets where a paragraph belongs, no bold scattered through prose.
 
+21. Rhythm across the page (W-45 to W-48, C-16). Read a whole page or table at once, not sentence by sentence. Most sentences should not share one shape: two clauses glued with ", and", a "because" or "so that" clause on every statement, reassuring words ("simply", "as always", «només cal», «tal com és»), or a paragraph that starts with a verb whose subject is the heading. Table cells hold facts, not two-sentence justifications. These are what a comma-splice fix leaves behind, so check them after every rewrite.
+
 Two more checks for tone, when the text addresses people: no inflated or cheerleading language (W-22, W-29) and no warmth that cannot be verified, such as "our door is always open" (W-24).
 
 ## Detector
@@ -99,9 +101,9 @@ For deep design work (a full critique, a redesign, a design system), a dedicated
 | File | Load when |
 |---|---|
 | `references/design.md` | Any interface, component, CSS, Tailwind, slide or document layout (D-01 to D-60) |
-| `references/writing.md` | Any text (W-01 to W-44) |
+| `references/writing.md` | Any text (W-01 to W-48) |
 | `references/writing-ca.md` | Text in Catalan (CA-01 to CA-13) |
 | `references/writing-es.md` | Text in Spanish (ES-01 to ES-10) |
 | `references/writing-en.md` | Text in English (EN-01 to EN-10) |
-| `references/content.md` | Pages, documents and emails with claims, sections, numbers or calls to action (C-01 to C-15) |
+| `references/content.md` | Pages, documents and emails with claims, sections, numbers or calls to action (C-01 to C-16) |
 | `references/sources.md` | Attribution and background |

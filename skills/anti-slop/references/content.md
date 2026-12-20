@@ -4,7 +4,7 @@ Patterns in what is said, as opposed to how it is said (`writing.md`) or how it 
 
 ## Contents
 
-C-01 to C-15
+C-01 to C-16
 
 ### C-01 · Invented numbers · high
 
@@ -122,3 +122,11 @@ C-01 to C-15
 - Bad → good: a teaser with eight figures and three method names → the finding in one sentence with its one key figure ("Customers who get a reminder miss half as many appointments."), and the method and ranges in the study itself.
 - Detect: review question: "Which single figure would the reader remember?" More than three figures or one technical statistic per sentence outside a methods section is the signal.
 - Exceptions: methods sections, papers, data tables and audiences that asked for the numbers.
+
+### C-16 · Prose packed into table cells · medium
+
+- What: tables whose cells hold two or three sentences each, with reasons, caveats and contingencies, so the table is really a set of paragraphs cut into a grid.
+- Why: a table is for scanning and comparing. Long cells break the scan, and they invite W-45 to W-47 because every cell repeats the same sentence shape.
+- Bad → good: a "Reason" column with three-line justifications for each provider → cells with the fact (name, plan, limit, price), and the one reason worth giving in a short paragraph or a note under the table. If every row needs a paragraph, use subheadings and prose instead of a table.
+- Detect: review cells over about 30 words. Several in one table means the content wants another form.
+- Exceptions: reference tables whose purpose is the description (glossaries, specifications).

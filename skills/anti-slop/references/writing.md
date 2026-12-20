@@ -13,6 +13,7 @@ None of these signs proves anything alone. Plain, careful human writing also use
 3. Voice and filler: W-20 to W-29
 4. Headings and format: W-30 to W-39
 5. Language and register: W-40 to W-44
+6. Rhythm across the text: W-45 to W-48
 
 ## 1. Sentence construction
 
@@ -362,3 +363,40 @@ These are the most frequent problems and the first thing to check.
 - Bad → good: remove them all before delivery.
 - Detect: lists in `detect.py`.
 - Exceptions: none.
+
+## 6. Rhythm across the text
+
+Each sentence in these patterns is correct alone. What gives the text away is that most sentences have the same shape, so check them across a whole page or table, not one at a time. They are the usual result of fixing W-01 to W-03 mechanically: the comma splice becomes ", and", the fragment gets a "because" clause, and the result is grammatical but still reads as generated.
+
+### W-45 · Glue coordination · medium
+
+- What: sentence after sentence made of two clauses joined by a comma and "and" (", i" in Catalan, ", y" in Spanish), often with ideas that have no real relation. "The server already hosts the mail, and the site is small enough to fit." "The plan includes daily backups, and the dashboard shows usage."
+- Why: the conjunction states no relation, so it is a comma splice with a word added. Repeated, it gives every sentence the same two-beat rhythm.
+- Bad → good: "The server already hosts the mail, and the site is small enough to fit." → "The site is small enough for the server that already hosts the mail." Or two sentences. Keep ", and" only where the second clause really follows from the first.
+- Detect: `detect.py` counts sentences of eight words or more with ", i", ", y" or ", and" plus a subject between two clauses of four words or more, and flags the file when there are at least four and they are a fifth of the sentences or more.
+- Exceptions: a single compound sentence where both halves matter equally.
+
+### W-46 · Reflex justification · medium
+
+- What: nearly every statement carries its reason or consequence: "because…", "so that…", "which means…", "that way…", and in Catalan «perquè», «de manera que», «cosa que», «així que». Settings, steps and table rows each come with a "so that" clause.
+- Why: the writer explains what the reader did not ask, so the reasons that matter drown among the obvious ones. It also sounds defensive.
+- Bad → good: "Backups run every night, so that a failed update can be undone. The form uses one connector, so that the provider can change." → "Backups run every night. The form uses one connector, which keeps a provider change to one file." Keep a reason only where a reader would ask "why?".
+- Detect: `detect.py` flags a file with at least five of these connectors when they reach one per eight sentences or more.
+- Exceptions: a document whose purpose is to justify choices may give one reason per choice, once, in one place.
+
+### W-47 · Reassurance and minimizers · medium
+
+- What: words that make every step sound effortless or harmless: "simply", "all you need is", "just", "as always", "without touching the rest", "practically", "out of the box", «només cal», «n'hi ha prou», «tal com és», «com sempre», «sense tocar la resta». Also contingency lines added to every item ("if it fails, you can switch to X").
+- Why: they sell instead of informing and pre-empt objections nobody raised. A professional states the step and its cost and lets the reader judge the effort.
+- Bad → good: "If the provider closes, all you need is to change the key, without touching the rest." → "A provider change means replacing one key."
+- Detect: per-language lists in `detect.py`. Three or more hits in a file give a medium finding.
+- Exceptions: user instructions where the step really is a single action ("Press Save").
+
+### W-48 · Subject borrowed from the heading · medium
+
+- What: a paragraph that opens with a verb or participle whose subject is the heading above it. "Designed for small teams with one admin." "Uses the smallest plans that…" «Calculat per a 2.000 usuaris…», «Fa servir els plans més petits…».
+- Why: the sentence only works if the reader carries the heading into it, which reads like a note or a slide caption.
+- Bad → good: under "Minimum option", "Uses the smallest plans that can run the app." → "The minimum option uses the smallest plans that can run the app." Or turn the fact into a sentence with its own subject: "The figures assume 500 visitors a day."
+- Detect: a paragraph that starts with a participle plus "for/per a/para" or with a verb such as "Uses", «Fa servir», «Permet», «Usa».
+- Exceptions: table cells and labels, where the column header is the subject by convention.
+

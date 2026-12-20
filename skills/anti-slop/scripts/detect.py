@@ -96,6 +96,10 @@ RULES = {
     "W-38": ("medium", "Decorative emoji"),
     "W-43": ("medium", "Participle tail"),
     "W-44": ("high", "Chatbot residue"),
+    "W-45": ("medium", "Glue coordination"),
+    "W-46": ("medium", "Reflex justification"),
+    "W-47": ("medium", "Reassurance and minimizers"),
+    "W-48": ("medium", "Subject borrowed from the heading"),
     "EN-02": ("high", "Marketing buzzword"),
     "EN-04": ("low", "Intensifier adverbs"),
     "EN-05": ("medium", "Significance inflation"),
@@ -549,6 +553,29 @@ SUBORD = {
 TAILS = {
     "en": I(r",\s+(?:highlighting|underscoring|emphasizing|emphasising|reflecting|showcasing|ensuring|contributing to|fostering|solidifying|cementing|marking|signaling|signalling|paving the way)\b"),
 }
+GLUE = {
+    "ca": I(r",\s+i\s+(?!també\b)"),
+    "es": I(r",\s+y\s+(?!también\b)"),
+    "en": I(r",\s+and\s+(?:it|this|that|they|we|you|the|there|then|its|their|our|each|every)\b"),
+}
+REASON = {
+    "ca": L(r"perquè", r"de manera que", r"de forma que", r"cosa que", r"així que", r"per això", r"amb la qual cosa"),
+    "es": L(r"porque", r"para que", r"de modo que", r"de manera que", r", lo que", r"así que", r"por eso", r"con lo cual"),
+    "en": L(r"because", r"so that", r"which means", r"that way", r"this means", r", so\b"),
+}
+MINIMIZER = {
+    "ca": L(r"només cal", r"n'hi ha prou", r"n'hi haurà prou", r"n'hi hauria prou", r"sense tocar", r"tal com (?:és|són|està|estan)", r"com sempre", r"pràcticament",
+            r"simplement", r"sense cap problema", r"sense problemes", r"fàcilment", r"en un moment", r"de seguida"),
+    "es": L(r"s[oó]lo hay que", r"basta con", r"bastará con", r"sin tocar", r"tal cual", r"como siempre", r"prácticamente", r"simplemente", r"sin ningún problema",
+            r"sin problemas", r"fácilmente", r"en un momento", r"enseguida"),
+    "en": L(r"all you need", r"just (?:need|have) to", r"simply", r"without touching", r"as always", r"practically", r"effortless(?:ly)?", r"hassle-free",
+            r"in (?:a|one) click", r"out of the box", r"no problem", r"with ease"),
+}
+BORROWED = {
+    "ca": re.compile(r"^(?:(?:Calculat|Pensat|Dissenyat|Basat|Preparat|Creat)s?\w?\s+(?:per|amb|a partir|des de)|(?:Fa servir|Utilitza|Permet|Inclou|Ofereix|Serveix per|Consisteix en)\b)"),
+    "es": re.compile(r"^(?:(?:Calculad|Pensad|Diseñad|Basad|Preparad|Cread)[oa]s?\s+(?:para|con|a partir|desde)|(?:Usa|Utiliza|Permite|Incluye|Ofrece|Sirve para|Consiste en)\b)"),
+    "en": re.compile(r"^(?:(?:Designed|Built|Based|Calculated|Made|Created|Intended)\s+(?:for|to|on|with|from)|(?:Uses|Allows|Includes|Offers|Lets you|Provides|Serves to|Consists of)\b)"),
+}
 CALQUES = {
     "ca": [("CA-02", None, L(r"a nivell (?:de|d')(?! mar)", r"en base a", r"jug\w* un (?:rol|paper)", r"(?:fa|fer|fan|feia|faria) sentit", r"eventualment", r"remarcable(?:s)?")),
            ("CA-02", None, re.compile(r"\ben lloc\s*(?:[.!»\"”)]|$)", re.I)),
@@ -772,6 +799,7 @@ def prose_checks(path: str, units: list[Unit], forced_lang, add):
         add("W-18", caveats[0][0], f"{len(caveats)} sentences end in a caveat («…, no…»): keep the ones that matter", caveats[0][1])
         for line, s in caveats[1:]:
             add("W-18", line, "Caveat tail", s, "low")
+    rhythm_checks(units, forced_lang, file_lang, add)
     for u in units:
         if u.kind == "short":
             if CTA.match(u.text.strip()):
@@ -799,6 +827,40 @@ def prose_checks(path: str, units: list[Unit], forced_lang, add):
         add("W-14", bold_bullets[0], f"{len(bold_bullets)} bullets that start with a bold label", "")
     if len(ctas) >= 3:
         add("C-04", ctas[0], f"Generic call to action repeated {len(ctas)} times", "")
+
+
+def rhythm_checks(units, forced_lang, file_lang, add):
+    """File-level patterns: each sentence is fine alone, the density gives the text away."""
+    glue, reason, mini, total = [], [], [], 0
+    for u in units:
+        if u.kind not in ("para", "bullet"):
+            continue
+        lang = forced_lang or (detect_lang(u.text) if len(words(u.text)) >= 6 else None) or file_lang
+        if lang not in GLUE:
+            continue
+        ss = sentences(u.text)
+        if u.kind == "para" and ss and len(words(ss[0])) >= 6 and BORROWED[lang].match(ss[0]):
+            add("W-48", u.line, "Opens with a verb whose subject is the heading: name the subject", ss[0])
+        for s in ss:
+            if len(words(s)) < 8:
+                continue
+            total += 1
+            m = GLUE[lang].search(s)
+            if m and len(words(s[:m.start()])) >= 4 and len(words(s[m.end():])) >= 4:
+                glue.append((u.line, s))
+            reason += [(u.line, s)] * len(REASON[lang].findall(s))
+        mini += [(u.line, m.group(0)) for m in MINIMIZER[lang].finditer(u.text)]
+    if len(glue) >= 4 and len(glue) >= 0.2 * total:
+        add("W-45", glue[0][0], f"{len(glue)} of {total} sentences join two clauses with a comma and a conjunction: split them or state the relation", glue[0][1])
+        for line, s in glue[1:]:
+            add("W-45", line, "Glue coordination", s, "low")
+    if len(reason) >= 5 and len(reason) >= 0.12 * total:
+        add("W-46", reason[0][0], f"{len(reason)} reason or consequence connectors in {total} sentences: keep the reasons a reader would ask for", reason[0][1])
+        for line, s in reason[1:]:
+            add("W-46", line, "Reflex justification", s, "low")
+    if mini:
+        sev = "medium" if len(mini) >= 3 else "low"
+        add("W-47", mini[0][0], f"{len(mini)} reassuring minimizer(s): " + ", ".join(dict.fromkeys(m.lower() for _, m in mini)), mini[0][1], sev)
 
 
 # ------------------------------------------------------------------- driver

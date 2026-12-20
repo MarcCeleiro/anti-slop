@@ -31,6 +31,9 @@ Public lists of AI-writing tells exist mostly for English. The Catalan entries b
 | W-46 reflex justification | «Projecte a la UE, perquè hi ha dades personals. Límit de despesa desactivat, perquè no s'aturi. Alertes, de manera que…» | Una raó on el lector la demanaria, i prou. |
 | W-47 minimizers | «Si tanca, només cal canviar la clau, sense tocar la resta.» · «Els usuaris hi entraran com sempre.» | «Un canvi de proveïdor vol dir canviar una clau.» |
 | W-49 disconnected sentences | «Els plans són els més petits que aguanten l'app. Cada servei de pagament per ús té un límit fix.» · «El domini continua a DonDominio. New Spirit Studio fa la migració.» | «Aquesta configuració fa servir els plans més petits que aguanten l'app. Com que alguns d'aquests serveis es paguen per ús, cadascun té un límit.» |
+| W-50 connector stuffing | «Com que…» a tres cel·les de la mateixa columna, «en canvi» dues vegades a la mateixa pàgina | Lligar per contingut (el mateix nom, un pronom) i reservar el connector per a la relació que el necessita |
+| W-51 clause stacking | «New Spirit Studio fa la migració en quatre fases, durant les quals l'app continua a Lovable fins al canvi de DNS final.» | «New Spirit Studio farà la migració en quatre fases. L'app seguirà a Lovable fins al final de l'última, que acaba amb el canvi de DNS.» |
+| W-52 no agent | «Cadascun d'aquests serveis es contracta a part.» · «L'esquema es copiarà de producció.» | «Mashly haurà de contractar cadascun d'aquests serveis.» · «New Spirit Studio copiarà l'esquema de producció.» |
 | W-48 borrowed subject | «Calculat per a 500 visitants…» · «Fa servir els plans més petits…» | «Els imports suposen 500 visitants al dia.» · «Aquesta opció fa servir els plans més petits…» |
 
 ## Catalan-specific patterns

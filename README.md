@@ -12,7 +12,7 @@ skills/anti-slop/
   SKILL.md               principles, workflow and the 20-item review checklist
   references/
     design.md            D-01 to D-60
-    writing.md           W-01 to W-49, language-independent
+    writing.md           W-01 to W-52, language-independent
     writing-ca.md        Catalan (CA-xx)
     writing-es.md        Spanish (ES-xx)
     writing-en.md        English (EN-xx)

@@ -101,6 +101,8 @@ RULES = {
     "W-47": ("medium", "Reassurance and minimizers"),
     "W-48": ("medium", "Subject borrowed from the heading"),
     "W-49": ("medium", "Disconnected sentences"),
+    "W-50": ("medium", "Connector stuffing"),
+    "W-51": ("medium", "Clause stacking"),
     "EN-02": ("high", "Marketing buzzword"),
     "EN-04": ("low", "Intensifier adverbs"),
     "EN-05": ("medium", "Significance inflation"),
@@ -584,14 +586,26 @@ LINK_START = {
     "en": re.compile(r"^(?:so|then|but|because|since|also|instead|however|therefore|although|after|before|finally|first|if|when|while|in fact|now|once|this|these|that|those|here|the alternative|the other|the rest|it|they|he|she|its|their)\b", re.I),
 }
 LINK_ANY = {
-    "ca": re.compile(r"\b(?:aquest\w*|això|aquell\w*|el mateix|la mateixa|cadascun\w*)\b", re.I),
-    "es": re.compile(r"\b(?:est[eaos]s?|esto|eso|es[ea]s?|aquel\w*|cada uno|cada una)\b", re.I),
-    "en": re.compile(r"\b(?:this|these|that|those|it|they|its|their|each)\b", re.I),
+    "ca": re.compile(r"\b(?:aquest\w*|això|aquell\w*|el mateix|la mateixa|cadascun\w*|l'últim\w*|el primer|la primera|el darrer|la darrera)\b", re.I),
+    "es": re.compile(r"\b(?:est[eaos]s?|esto|eso|es[ea]s?|aquel\w*|cada uno|cada una|el último|la última|el primero|la primera)\b", re.I),
+    "en": re.compile(r"\b(?:this|these|that|those|it|they|its|their|each|the last|the first|the latter|the former)\b", re.I),
+}
+
+
+CONNECTORS = {
+    "ca": re.compile(r"(?:^|,\s)(com que|en canvi|per això|per tant|a més(?! d)|mentre que|mentre|tot i que|de fet|d'altra banda|així doncs|per contra|ja que)\b", re.I),
+    "es": re.compile(r"(?:^|,\s)(como|en cambio|por eso|por tanto|además(?! de)|mientras que|mientras|aunque|de hecho|por otro lado|así pues|por el contrario|ya que|sin embargo)\b", re.I),
+    "en": re.compile(r"(?:^|,\s)(because|since|in contrast|therefore|moreover|furthermore|while|whereas|although|in fact|on the other hand|however|additionally|as a result)\b", re.I),
+}
+CHAIN = {
+    "ca": re.compile(r",\s(?:que|on|mentre|el qual|la qual|els quals|les quals|durant (?:el|la|els|les) quals?|cosa que|en què)\b", re.I),
+    "es": re.compile(r",\s(?:que|donde|mientras|el cual|la cual|los cuales|las cuales|durante (?:el|la|los|las) cuales?|lo que|en (?:el|la) que)\b", re.I),
+    "en": re.compile(r",\s(?:which|where|while|whereas|during which|in which|who)\b", re.I),
 }
 
 
 def stems(t: str, lang: str):
-    return {w.lower()[:5] for w in words(t) if len(w) >= 5 and w.lower() not in STOP.get(lang, ())}
+    return {w.lower()[:5] for w in words(t) if (len(w) >= 5 or (len(w) >= 2 and w.isupper())) and w.lower() not in STOP.get(lang, ())}
 
 
 CALQUES = {
@@ -850,7 +864,8 @@ def prose_checks(path: str, units: list[Unit], forced_lang, add):
 
 def rhythm_checks(units, forced_lang, file_lang, add):
     """File-level patterns: each sentence is fine alone, the density gives the text away."""
-    glue, reason, mini, total, loose = [], [], [], 0, []
+    glue, reason, mini, total, loose, stacked = [], [], [], 0, [], []
+    conn = {}
     for u in units:
         if u.kind not in ("para", "bullet"):
             continue
@@ -867,6 +882,10 @@ def rhythm_checks(units, forced_lang, file_lang, add):
                     loose.append((u.line, prev + " | " + cur))
                     break
         for s in ss:
+            for m in CONNECTORS[lang].finditer(s):
+                conn.setdefault(m.group(1).lower(), []).append((u.line, s))
+            if len(CHAIN[lang].findall(s)) >= 2 or (len(words(s)) >= 35 and s.count(",") >= 3):
+                stacked.append((u.line, s))
             if len(words(s)) < 8:
                 continue
             total += 1
@@ -883,6 +902,16 @@ def rhythm_checks(units, forced_lang, file_lang, add):
         add("W-46", reason[0][0], f"{len(reason)} reason or consequence connectors in {total} sentences: keep the reasons a reader would ask for", reason[0][1])
         for line, s in reason[1:]:
             add("W-46", line, "Reflex justification", s, "low")
+    for c, hits in conn.items():
+        if len(hits) >= 3:
+            add("W-50", hits[0][0], f"Connector {c!r} used {len(hits)} times: link sentences through their content instead", hits[0][1])
+            for line, s in hits[1:]:
+                add("W-50", line, "Connector stuffing", s, "low")
+    if stacked:
+        add("W-51", stacked[0][0], f"{len(stacked)} sentence(s) chaining several clauses: one or two facts per sentence", stacked[0][1],
+            "medium" if len(stacked) >= 2 else "low")
+        for line, s in stacked[1:]:
+            add("W-51", line, "Clause stacking", s, "low")
     if loose:
         add("W-49", loose[0][0], f"{len(loose)} paragraph(s) where a sentence does not connect to the one before: state the relation", loose[0][1],
             "medium" if len(loose) >= 2 else "low")

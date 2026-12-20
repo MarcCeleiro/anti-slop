@@ -128,6 +128,7 @@ C-01 to C-17
 - What: tables whose cells hold two or three sentences each, with reasons, caveats and contingencies, so the table is really a set of paragraphs cut into a grid.
 - Why: a table is for scanning and comparing. Long cells break the scan, and they invite W-45 to W-47 because every cell repeats the same sentence shape.
 - Bad → good: a "Reason" column with three-line justifications for each provider → cells with the fact (name, plan, limit, price), and the one reason worth giving in a short paragraph or a note under the table. If every row needs a paragraph, use subheadings and prose instead of a table.
+- Within one column, use one form: either fragments or full sentences, punctuated the same way. A column that mixes «200 connexions alhora.» with «Si falla, es pot passar a X.» reads as unedited. When a cell holds several separate facts, put each on its own line instead of joining them into a paragraph.
 - Detect: review cells over about 30 words. Several in one table means the content wants another form.
 - Exceptions: reference tables whose purpose is the description (glossaries, specifications).
 

@@ -13,7 +13,7 @@ None of these signs proves anything alone. Plain, careful human writing also use
 3. Voice and filler: W-20 to W-29
 4. Headings and format: W-30 to W-39
 5. Language and register: W-40 to W-44
-6. Rhythm across the text: W-45 to W-49
+6. Rhythm across the text: W-45 to W-52
 
 ## 1. Sentence construction
 
@@ -280,6 +280,7 @@ These are the most frequent problems and the first thing to check.
 - Why: they do not tell the reader what is inside.
 - Bad → good: "Things to keep in mind" → "Opening hours change in August".
 - Detect: per-language lists.
+- Also: a catch-all section that repeats its parent's words, such as "Growth and other costs" with a subsection "Other costs", or «Altres consideracions». Name what the section holds, or split it into sections that each have a real name.
 - Exceptions: standard document parts ("Summary" in a report template, "Contact").
 
 ### W-35 · Bullets where prose belongs · medium
@@ -407,3 +408,27 @@ Each sentence in these patterns is correct alone. What gives the text away is th
 - Bad → good: "The plans are the smallest that can run the app in production. Each pay-per-use service has a fixed limit." → "This option uses the smallest plans that can run the app in production. Because some of these services are paid by use, each one has a limit or an alert that caps the spend." Ways to fix it: state the relation with a connector ("because", "so", "but", "instead"), point back with a pronoun or a demonstrative ("this change", "these services"), merge the sentences with subordination, or, if they really are separate facts, make them separate paragraphs, list items or lines in a table cell.
 - Detect: `detect.py` flags paragraphs of two to four sentences where a sentence after the first starts without a connector or a demonstrative and shares no content word with the sentence before. Review question for every paragraph: "Why does this sentence come after that one?" If the answer is not in the text, add it.
 - Exceptions: lists of items presented as such (one per line), table cells that hold separate facts on separate lines, and captions.
+
+### W-50 · Connector stuffing · medium
+
+- What: the same few connectors placed again and again to make sentences link: «Com que» opening three cells of one table, «en canvi» twice on a page, "because", "while", "therefore" at the start of half the sentences. Often the result of fixing W-49 one paragraph at a time.
+- Why: a connector that recurs mechanically reads as a template, and some of them state a relation that is not there ("In contrast" before a sentence that does not contrast).
+- Bad → good: «Com que Lovable Cloud ja és Supabase, les dades s'hi traslladen…» and «Com que l'app ja fa servir Gemini, amb una clau pròpia…» in the same column → «Lovable Cloud ja és un projecte de Supabase, que es trasllada sense reescriure res.» and «Amb una clau pròpia de Gemini, les funcions d'IA conserven els models que fan servir ara.» Link sentences through their content first (a shared subject, a pronoun, the same noun), and keep explicit connectors for the relations that need them.
+- Detect: `detect.py` flags a connector that opens or joins three or more sentences in a file.
+- Exceptions: procedures where "then" or "after that" marks real sequence.
+
+### W-51 · Clause stacking · medium
+
+- What: one sentence carrying three or more facts through a chain of relative and adverbial clauses: "…, which…, while…", «…, que manté el DNS i el correu, mentre el domini continua…», «…en quatre fases, durant les quals l'app continua… fins al…». It appears when disconnected sentences are fixed by merging them.
+- Why: the reader has to hold several clauses open at once, and the main point gets lost among the side facts.
+- Bad → good: «Aquest canvi es fa a SiteGround, que manté el DNS i el correu, mentre el domini continua a DonDominio.» → «L'última fase acaba amb el canvi de DNS. El DNS i el correu continuen a SiteGround, i el domini a DonDominio.» One main fact per sentence, two at most, and the link to the previous sentence carried by a repeated noun or a pronoun.
+- Detect: `detect.py` flags sentences with two or more clause chains after a comma (", que", ", on", ", mentre", ", which", ", while", ", where", ", durant els quals"…) or with 35 words or more and three commas.
+- Exceptions: legal and technical definitions that need the qualifications in one place.
+
+### W-52 · Actions without an agent · medium
+
+- What: in proposals, budgets and plans, actions written so that nobody does them: «cadascun d'aquests serveis es contracta a part», «l'esquema es copiarà», "the accounts will be created", "the DNS is changed".
+- Why: the reader of a proposal needs to know who does what, especially what falls on them and what the supplier handles. An agentless passive hides exactly that, and it is a default of generated text in every language.
+- Bad → good: «Fora de Lovable, cadascun d'aquests serveis es contracta a part.» → «Fora de Lovable, Mashly haurà de contractar cadascun d'aquests serveis.» «L'esquema es copiarà de producció.» → «New Spirit Studio copiarà l'esquema de producció.»
+- Detect: review question for every action in a proposal: "Who does this?" If the answer matters to the reader and the sentence does not say it, name the agent. Nominal lists (a phase table where the doer is stated once above) are fine.
+- Exceptions: generic facts where the agent does not matter («Es paga per hores»).

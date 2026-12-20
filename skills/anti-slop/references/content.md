@@ -4,7 +4,7 @@ Patterns in what is said, as opposed to how it is said (`writing.md`) or how it 
 
 ## Contents
 
-C-01 to C-17
+C-01 to C-18
 
 ### C-01 · Invented numbers · high
 
@@ -140,3 +140,12 @@ C-01 to C-17
 - How it differs from filler: orientation gives facts the reader does not have yet (situation, question, answer, decision). Filler gives what the reader already knows, praises the subject, or describes the document ("This document presents…", W-27). A slogan lead ("X can leave Y without changing technology") is not orientation either, because it states a verdict without the facts behind it. The opening must also stand alone: it cannot refer to things the reader meets only later, such as "the last phase" before the phases are introduced.
 - Detect: review question: could someone outside the project read only the first page and explain the situation and the answer? `detect.py` flags a document with a title, at least three sections and 250 words or more when fewer than 40 words come between the title and the first section, unless that section is itself a summary or context section.
 - Exceptions: reference material (price lists, specifications, changelogs), forms, notifications, short emails, and internal notes for people who share the context.
+
+### C-18 · Faceless voice · high
+
+- What: a proposal, budget or report written by a studio for a client that never says who is speaking or who it is for. The client is named in the third person ("The client will have to contract each service"), the studio too ("The studio will carry out the migration"), and every row of every table carries the same polished justification, including the obvious ones ("Stripe: it is already the app's payment provider"). Technical configuration that the reader will never touch (SPF, DKIM, module names) fills the cells.
+- Why: people who write to a client they know say "we" and "you". They answer the question the client asked, explain the choices that need explaining and skip the rest. A document where nobody speaks and everything is justified with the same weight reads as generated.
+- Bad → good: "The app is built with X. Outside X, the client will have to contract each service." → "You asked us what the app will cost once it leaves X. Today X publishes the app and gives it the database, AI and email. Outside X, each service is contracted separately." A table with a reason and a configuration for seven providers → reasons only for the choices that are not obvious, written as the studio would say them ("You asked about SendGrid. Resend costs practically the same, but…"), and one sentence for what stays as it is.
+- Detect: review question: who is speaking and to whom? If the answer is nobody and nobody, rewrite in the studio's voice. Look at the studio's earlier documents first and follow their phrasing ("we propose", "you can", a contact line at the end).
+- Exceptions: tenders and legal documents that require the third person, public documentation, and reference tables.
+

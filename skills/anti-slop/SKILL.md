@@ -79,6 +79,7 @@ The most frequent and most damaging patterns come first. IDs point to the catalo
 
 21. Rhythm across the page (W-45 to W-52, C-16). Read a whole page or table at once, not sentence by sentence. Most sentences should not share one shape: two clauses glued with ", and", a "because" or "so that" clause on every statement, reassuring words ("simply", "as always", «només cal», «tal com és»), or a paragraph that starts with a verb whose subject is the heading. Ask of every sentence why it comes after the previous one, and if the text does not say, add the connector or the reference that does (W-49): splitting glued clauses into separate sentences does not fix them on its own. Then check the fixes themselves: the same connector repeated (W-50), sentences merged into chains of clauses (W-51), and actions with no one doing them (W-52). Table cells hold facts, not two-sentence justifications. These are what a comma-splice fix leaves behind, so check them after every rewrite.
 22. Orientation (C-17). In any document with several sections, read only the first page as someone outside the project. It should tell you the starting situation, what the document answers and the answer itself, with the figures that matter, before the first table or detailed section. If it opens straight with a table, write that opening. It is a few paragraphs of facts, not a slogan lead or a description of the document.
+23. Voice (C-18). In a document from a studio to a client, check who speaks. Use we and you, answer the question the client asked, justify only the choices that need it and leave technical configuration the reader will not touch out of the tables.
 
 Two more checks for tone, when the text addresses people: no inflated or cheerleading language (W-22, W-29) and no warmth that cannot be verified, such as "our door is always open" (W-24).
 
@@ -107,5 +108,5 @@ For deep design work (a full critique, a redesign, a design system), a dedicated
 | `references/writing-ca.md` | Text in Catalan (CA-01 to CA-13) |
 | `references/writing-es.md` | Text in Spanish (ES-01 to ES-10) |
 | `references/writing-en.md` | Text in English (EN-01 to EN-10) |
-| `references/content.md` | Pages, documents and emails with claims, sections, numbers or calls to action (C-01 to C-17) |
+| `references/content.md` | Pages, documents and emails with claims, sections, numbers or calls to action (C-01 to C-18) |
 | `references/sources.md` | Attribution and background |

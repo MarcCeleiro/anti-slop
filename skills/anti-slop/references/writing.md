@@ -213,7 +213,7 @@ These are the most frequent problems and the first thing to check.
 - Why: it delays the content and is a chatbot habit.
 - Bad → good: "Let's take a closer look at the results." → present the results.
 - Detect: per-language lists.
-- Exceptions: long technical documents that need a navigation sentence.
+- Exceptions: long technical documents that need a navigation sentence. Stating the situation and the answer at the start of a report is orientation, not signposting (C-17).
 
 ### W-27 · Text about the text · medium
 

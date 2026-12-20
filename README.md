@@ -16,7 +16,7 @@ skills/anti-slop/
     writing-ca.md        Catalan (CA-xx)
     writing-es.md        Spanish (ES-xx)
     writing-en.md        English (EN-xx)
-    content.md           C-01 to C-16
+    content.md           C-01 to C-17
     sources.md           attribution
   scripts/
     detect.py            heuristic detector, standard library only

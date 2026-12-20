@@ -121,6 +121,7 @@ RULES = {
     "C-04": ("medium", "Repeated generic CTA"),
     "C-07": ("high", "Internal note in public text"),
     "C-12": ("high", "Placeholder left in"),
+    "C-17": ("medium", "Detail without orientation"),
 }
 
 
@@ -800,6 +801,7 @@ def prose_checks(path: str, units: list[Unit], forced_lang, add):
         for line, s in caveats[1:]:
             add("W-18", line, "Caveat tail", s, "low")
     rhythm_checks(units, forced_lang, file_lang, add)
+    orientation_check(units, add)
     for u in units:
         if u.kind == "short":
             if CTA.match(u.text.strip()):
@@ -861,6 +863,23 @@ def rhythm_checks(units, forced_lang, file_lang, add):
     if mini:
         sev = "medium" if len(mini) >= 3 else "low"
         add("W-47", mini[0][0], f"{len(mini)} reassuring minimizer(s): " + ", ".join(dict.fromkeys(m.lower() for _, m in mini)), mini[0][1], sev)
+
+
+ORIENT_HEAD = re.compile(r"\b(?:resum|context|situació|introducció|antecedents|summary|overview|background|introduction|resumen|contexto|situación|introducción|antecedentes)\b", re.I)
+
+
+def orientation_check(units, add):
+    """A multi-section document should say the situation and the answer before the first section."""
+    h1 = next((u for u in units if u.kind == "heading" and u.level == 1), None)
+    if not h1:
+        return
+    sections = [u for u in units if u.kind == "heading" and u.level == 2 and u.line > h1.line]
+    body = [u for u in units if u.kind in ("para", "bullet")]
+    if len(sections) < 3 or sum(len(words(u.text)) for u in body) < 250 or ORIENT_HEAD.search(sections[0].text):
+        return
+    before = sum(len(words(u.text)) for u in body if h1.line < u.line < sections[0].line)
+    if before < 40:
+        add("C-17", sections[0].line, f"Only {before} words before the first section: open with the situation, the question and the answer", sections[0].text)
 
 
 # ------------------------------------------------------------------- driver

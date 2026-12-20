@@ -4,7 +4,7 @@ Patterns in what is said, as opposed to how it is said (`writing.md`) or how it 
 
 ## Contents
 
-C-01 to C-16
+C-01 to C-17
 
 ### C-01 · Invented numbers · high
 
@@ -44,7 +44,7 @@ C-01 to C-16
 - Why: they bury the useful parts and make the document longer.
 - Bad → good: an eight-point action plan where three points are "keep plugins updated" (already done) → the three points that change something.
 - Detect: review question per section: "What would the reader lose without it?"
-- Exceptions: required sections in formal templates (tenders, legal documents).
+- Exceptions: required sections in formal templates (tenders, legal documents). An opening that gives the situation, the question and the answer is not filler (C-17).
 
 ### C-06 · Explaining the obvious · high
 
@@ -130,3 +130,12 @@ C-01 to C-16
 - Bad → good: a "Reason" column with three-line justifications for each provider → cells with the fact (name, plan, limit, price), and the one reason worth giving in a short paragraph or a note under the table. If every row needs a paragraph, use subheadings and prose instead of a table.
 - Detect: review cells over about 30 words. Several in one table means the content wants another form.
 - Exceptions: reference tables whose purpose is the description (glossaries, specifications).
+
+### C-17 · Detail without orientation · high
+
+- What: a report, proposal, budget or analysis that goes straight into tables, figures and specifics. The title is followed by "1. Services and monthly cost" and a table. Nothing says what the starting situation is, why the document exists, what question it answers or what the answer is. It often happens after a filler cleanup, when the generic intro goes and the real context goes with it.
+- Why: the people who read the document were not in the conversation that produced it. Without the situation and the question, the numbers have no frame. The reader has to piece the conclusion together from the tables, and someone who only reads the first page leaves with nothing.
+- Bad → good: title, then a cost table → title, then three short paragraphs: what the client has today and what changes ("The app runs on X, which also provides the database, email and payments. Without X, each service is contracted separately."), the answer with its key figures ("With 2,000 active users the services cost 82 to 131 € a month, or 30 to 39 € with the minimum configuration."), and what stays the same or what the reader has to decide. Then the detailed sections.
+- How it differs from filler: orientation gives facts the reader does not have yet (situation, question, answer, decision). Filler gives what the reader already knows, praises the subject, or describes the document ("This document presents…", W-27). A slogan lead ("X can leave Y without changing technology") is not orientation either, because it states a verdict without the facts behind it.
+- Detect: review question: could someone outside the project read only the first page and explain the situation and the answer? `detect.py` flags a document with a title, at least three sections and 250 words or more when fewer than 40 words come between the title and the first section, unless that section is itself a summary or context section.
+- Exceptions: reference material (price lists, specifications, changelogs), forms, notifications, short emails, and internal notes for people who share the context.

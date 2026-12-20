@@ -29,6 +29,7 @@ Their rules take priority over this skill. If the two files disagree, the projec
 - Decoration must carry information. Numbers, coordinates, labels and dividers that mean nothing are fake.
 - Never invent facts. No made-up metrics, testimonials, clients or quotes.
 - Do what was asked and no more. No extra sections, items, notes, disclaimers or follow-up offers that the brief did not ask for. A short brief gets a short answer.
+- Orient the reader before the detail. A report, proposal, budget or analysis is read by people who were not in the conversation that produced it. It opens with the situation, the question and the answer in plain prose, and only then goes into tables and specifics. Cutting filler must not cut this part, because it is content the reader lacks, not decoration (C-17).
 - Your own messages follow the same rules. Explanations to the user are plain prose, without bold-label bullet lists.
 
 ## Workflow
@@ -77,6 +78,7 @@ The most frequent and most damaging patterns come first. IDs point to the catalo
 20. Bold and bullets (W-14, W-35, W-37). No "**Label:** fragment" bullet lists, no bullets where a paragraph belongs, no bold scattered through prose.
 
 21. Rhythm across the page (W-45 to W-48, C-16). Read a whole page or table at once, not sentence by sentence. Most sentences should not share one shape: two clauses glued with ", and", a "because" or "so that" clause on every statement, reassuring words ("simply", "as always", «només cal», «tal com és»), or a paragraph that starts with a verb whose subject is the heading. Table cells hold facts, not two-sentence justifications. These are what a comma-splice fix leaves behind, so check them after every rewrite.
+22. Orientation (C-17). In any document with several sections, read only the first page as someone outside the project. It should tell you the starting situation, what the document answers and the answer itself, with the figures that matter, before the first table or detailed section. If it opens straight with a table, write that opening. It is a few paragraphs of facts, not a slogan lead or a description of the document.
 
 Two more checks for tone, when the text addresses people: no inflated or cheerleading language (W-22, W-29) and no warmth that cannot be verified, such as "our door is always open" (W-24).
 
@@ -105,5 +107,5 @@ For deep design work (a full critique, a redesign, a design system), a dedicated
 | `references/writing-ca.md` | Text in Catalan (CA-01 to CA-13) |
 | `references/writing-es.md` | Text in Spanish (ES-01 to ES-10) |
 | `references/writing-en.md` | Text in English (EN-01 to EN-10) |
-| `references/content.md` | Pages, documents and emails with claims, sections, numbers or calls to action (C-01 to C-16) |
+| `references/content.md` | Pages, documents and emails with claims, sections, numbers or calls to action (C-01 to C-17) |
 | `references/sources.md` | Attribution and background |

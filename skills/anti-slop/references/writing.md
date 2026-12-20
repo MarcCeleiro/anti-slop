@@ -386,9 +386,9 @@ Each sentence in these patterns is correct alone. What gives the text away is th
 
 ### W-47 · Reassurance and minimizers · medium
 
-- What: words that make every step sound effortless or harmless: "simply", "all you need is", "just", "as always", "without touching the rest", "practically", "out of the box", «només cal», «n'hi ha prou», «tal com és», «com sempre», «sense tocar la resta». Also contingency lines added to every item ("if it fails, you can switch to X").
+- What: words that make every step sound effortless or harmless: "simply", "all you need is", "just", "as always", "without touching the rest", "practically", "out of the box", «només cal», «n'hi ha prou», «tal com és», «com sempre», «sense tocar la resta». Also contingency lines added to every item ("if it fails, you can switch to X"), and whole paragraphs whose only job is to reassure: nothing changes, someone takes care of it, everything keeps working ("The domain, DNS and mailboxes stay where they are. We handle the migration.").
 - Why: they sell instead of informing and pre-empt objections nobody raised. A professional states the step and its cost and lets the reader judge the effort.
-- Bad → good: "If the provider closes, all you need is to change the key, without touching the rest." → "A provider change means replacing one key."
+- Bad → good: "If the provider closes, all you need is to change the key, without touching the rest." → "A provider change means replacing one key." "The domain, DNS and mailboxes stay where they are." → "The domain stays with registrar X, and DNS and mail with host Y."
 - Detect: per-language lists in `detect.py`. Three or more hits in a file give a medium finding.
 - Exceptions: user instructions where the step really is a single action ("Press Save").
 

@@ -13,7 +13,7 @@ None of these signs proves anything alone. Plain, careful human writing also use
 3. Voice and filler: W-20 to W-29
 4. Headings and format: W-30 to W-39
 5. Language and register: W-40 to W-44
-6. Rhythm across the text: W-45 to W-48
+6. Rhythm across the text: W-45 to W-49
 
 ## 1. Sentence construction
 
@@ -400,3 +400,10 @@ Each sentence in these patterns is correct alone. What gives the text away is th
 - Detect: a paragraph that starts with a participle plus "for/per a/para" or with a verb such as "Uses", «Fa servir», «Permet», «Usa».
 - Exceptions: table cells and labels, where the column header is the subject by convention.
 
+### W-49 · Disconnected sentences · high
+
+- What: a paragraph made of two or three sentences that each state their own fact, with no connector, no pronoun pointing back and no shared subject, so nothing tells the reader how they relate. "The plans are the smallest that can run the app in production. Each pay-per-use service has a fixed limit." It is the usual overcorrection of W-45: the glued clauses are split into separate sentences and the relation is still missing.
+- Why: a paragraph promises that its sentences belong together. When they do not connect, the reader has to guess the relation (cause, contrast, consequence) or reads a list disguised as prose.
+- Bad → good: "The plans are the smallest that can run the app in production. Each pay-per-use service has a fixed limit." → "This option uses the smallest plans that can run the app in production. Because some of these services are paid by use, each one has a limit or an alert that caps the spend." Ways to fix it: state the relation with a connector ("because", "so", "but", "instead"), point back with a pronoun or a demonstrative ("this change", "these services"), merge the sentences with subordination, or, if they really are separate facts, make them separate paragraphs, list items or lines in a table cell.
+- Detect: `detect.py` flags paragraphs of two to four sentences where a sentence after the first starts without a connector or a demonstrative and shares no content word with the sentence before. Review question for every paragraph: "Why does this sentence come after that one?" If the answer is not in the text, add it.
+- Exceptions: lists of items presented as such (one per line), table cells that hold separate facts on separate lines, and captions.

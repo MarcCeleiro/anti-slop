@@ -30,6 +30,7 @@ Public lists of AI-writing tells exist mostly for English. The Catalan entries b
 | W-45 glue coordination | «El servidor ja té el correu, i la web pesa poc.» · «Ara el posa el proveïdor, i en sortir-ne n'heu de tenir un de propi.» | «La web pesa poc i cap al servidor que ja té el correu.» · «En sortir del proveïdor, n'heu de tenir un de propi.» |
 | W-46 reflex justification | «Projecte a la UE, perquè hi ha dades personals. Límit de despesa desactivat, perquè no s'aturi. Alertes, de manera que…» | Una raó on el lector la demanaria, i prou. |
 | W-47 minimizers | «Si tanca, només cal canviar la clau, sense tocar la resta.» · «Els usuaris hi entraran com sempre.» | «Un canvi de proveïdor vol dir canviar una clau.» |
+| W-49 disconnected sentences | «Els plans són els més petits que aguanten l'app. Cada servei de pagament per ús té un límit fix.» · «El domini continua a DonDominio. New Spirit Studio fa la migració.» | «Aquesta configuració fa servir els plans més petits que aguanten l'app. Com que alguns d'aquests serveis es paguen per ús, cadascun té un límit.» |
 | W-48 borrowed subject | «Calculat per a 500 visitants…» · «Fa servir els plans més petits…» | «Els imports suposen 500 visitants al dia.» · «Aquesta opció fa servir els plans més petits…» |
 
 ## Catalan-specific patterns

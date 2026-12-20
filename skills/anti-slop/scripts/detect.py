@@ -100,6 +100,7 @@ RULES = {
     "W-46": ("medium", "Reflex justification"),
     "W-47": ("medium", "Reassurance and minimizers"),
     "W-48": ("medium", "Subject borrowed from the heading"),
+    "W-49": ("medium", "Disconnected sentences"),
     "EN-02": ("high", "Marketing buzzword"),
     "EN-04": ("low", "Intensifier adverbs"),
     "EN-05": ("medium", "Significance inflation"),
@@ -577,6 +578,22 @@ BORROWED = {
     "es": re.compile(r"^(?:(?:Calculad|Pensad|Diseñad|Basad|Preparad|Cread)[oa]s?\s+(?:para|con|a partir|desde)|(?:Usa|Utiliza|Permite|Incluye|Ofrece|Sirve para|Consiste en)\b)"),
     "en": re.compile(r"^(?:(?:Designed|Built|Based|Calculated|Made|Created|Intended)\s+(?:for|to|on|with|from)|(?:Uses|Allows|Includes|Offers|Lets you|Provides|Serves to|Consists of)\b)"),
 }
+LINK_START = {
+    "ca": re.compile(r"^(?:per això|així|aleshores|llavors|però|perquè|com que|a més|també|tampoc|en canvi|per tant|tot i|malgrat|després|abans|finalment|primer|si|quan|mentre|d'altra banda|de fet|ara|aquest\w*|això|aquí|igualment|per contra|sobretot|un cop|l'alternativa|l'altr[ea]|la resta|ho|hi|en|els|les|li|n')\b", re.I),
+    "es": re.compile(r"^(?:por eso|así|entonces|pero|porque|como|además|también|tampoco|en cambio|por tanto|aunque|sin embargo|después|antes|finalmente|primero|si|cuando|mientras|de hecho|ahora|est[eaos]s?|esto|eso|aquí|una vez|la alternativa|el resto|la otra|el otro|lo|le|les)\b", re.I),
+    "en": re.compile(r"^(?:so|then|but|because|since|also|instead|however|therefore|although|after|before|finally|first|if|when|while|in fact|now|once|this|these|that|those|here|the alternative|the other|the rest|it|they|he|she|its|their)\b", re.I),
+}
+LINK_ANY = {
+    "ca": re.compile(r"\b(?:aquest\w*|això|aquell\w*|el mateix|la mateixa|cadascun\w*)\b", re.I),
+    "es": re.compile(r"\b(?:est[eaos]s?|esto|eso|es[ea]s?|aquel\w*|cada uno|cada una)\b", re.I),
+    "en": re.compile(r"\b(?:this|these|that|those|it|they|its|their|each)\b", re.I),
+}
+
+
+def stems(t: str, lang: str):
+    return {w.lower()[:5] for w in words(t) if len(w) >= 5 and w.lower() not in STOP.get(lang, ())}
+
+
 CALQUES = {
     "ca": [("CA-02", None, L(r"a nivell (?:de|d')(?! mar)", r"en base a", r"jug\w* un (?:rol|paper)", r"(?:fa|fer|fan|feia|faria) sentit", r"eventualment", r"remarcable(?:s)?")),
            ("CA-02", None, re.compile(r"\ben lloc\s*(?:[.!»\"”)]|$)", re.I)),
@@ -833,16 +850,22 @@ def prose_checks(path: str, units: list[Unit], forced_lang, add):
 
 def rhythm_checks(units, forced_lang, file_lang, add):
     """File-level patterns: each sentence is fine alone, the density gives the text away."""
-    glue, reason, mini, total = [], [], [], 0
+    glue, reason, mini, total, loose = [], [], [], 0, []
     for u in units:
         if u.kind not in ("para", "bullet"):
             continue
         lang = forced_lang or (detect_lang(u.text) if len(words(u.text)) >= 6 else None) or file_lang
         if lang not in GLUE:
             continue
-        ss = sentences(u.text)
+        ss = sentences(u.text.replace("\u00a0", " "))
         if u.kind == "para" and ss and len(words(ss[0])) >= 6 and BORROWED[lang].match(ss[0]):
             add("W-48", u.line, "Opens with a verb whose subject is the heading: name the subject", ss[0])
+        if u.kind == "para" and 2 <= len(ss) <= 4:
+            for prev, cur in zip(ss, ss[1:]):
+                if len(words(prev)) >= 5 and len(words(cur)) >= 5 and not LINK_START[lang].match(cur) \
+                        and not LINK_ANY[lang].search(cur) and not (stems(prev, lang) & stems(cur, lang)):
+                    loose.append((u.line, prev + " | " + cur))
+                    break
         for s in ss:
             if len(words(s)) < 8:
                 continue
@@ -860,6 +883,11 @@ def rhythm_checks(units, forced_lang, file_lang, add):
         add("W-46", reason[0][0], f"{len(reason)} reason or consequence connectors in {total} sentences: keep the reasons a reader would ask for", reason[0][1])
         for line, s in reason[1:]:
             add("W-46", line, "Reflex justification", s, "low")
+    if loose:
+        add("W-49", loose[0][0], f"{len(loose)} paragraph(s) where a sentence does not connect to the one before: state the relation", loose[0][1],
+            "medium" if len(loose) >= 2 else "low")
+        for line, s in loose[1:]:
+            add("W-49", line, "Disconnected sentences", s, "low")
     if mini:
         sev = "medium" if len(mini) >= 3 else "low"
         add("W-47", mini[0][0], f"{len(mini)} reassuring minimizer(s): " + ", ".join(dict.fromkeys(m.lower() for _, m in mini)), mini[0][1], sev)

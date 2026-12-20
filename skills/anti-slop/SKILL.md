@@ -77,7 +77,7 @@ The most frequent and most damaging patterns come first. IDs point to the catalo
 19. Emoji (D-45, W-38). No emoji used as icons in UI or as decoration in headings and bullets.
 20. Bold and bullets (W-14, W-35, W-37). No "**Label:** fragment" bullet lists, no bullets where a paragraph belongs, no bold scattered through prose.
 
-21. Rhythm across the page (W-45 to W-48, C-16). Read a whole page or table at once, not sentence by sentence. Most sentences should not share one shape: two clauses glued with ", and", a "because" or "so that" clause on every statement, reassuring words ("simply", "as always", «només cal», «tal com és»), or a paragraph that starts with a verb whose subject is the heading. Table cells hold facts, not two-sentence justifications. These are what a comma-splice fix leaves behind, so check them after every rewrite.
+21. Rhythm across the page (W-45 to W-49, C-16). Read a whole page or table at once, not sentence by sentence. Most sentences should not share one shape: two clauses glued with ", and", a "because" or "so that" clause on every statement, reassuring words ("simply", "as always", «només cal», «tal com és»), or a paragraph that starts with a verb whose subject is the heading. Ask of every sentence why it comes after the previous one, and if the text does not say, add the connector or the reference that does (W-49): splitting glued clauses into separate sentences does not fix them on its own. Table cells hold facts, not two-sentence justifications. These are what a comma-splice fix leaves behind, so check them after every rewrite.
 22. Orientation (C-17). In any document with several sections, read only the first page as someone outside the project. It should tell you the starting situation, what the document answers and the answer itself, with the figures that matter, before the first table or detailed section. If it opens straight with a table, write that opening. It is a few paragraphs of facts, not a slogan lead or a description of the document.
 
 Two more checks for tone, when the text addresses people: no inflated or cheerleading language (W-22, W-29) and no warmth that cannot be verified, such as "our door is always open" (W-24).
@@ -103,7 +103,7 @@ For deep design work (a full critique, a redesign, a design system), a dedicated
 | File | Load when |
 |---|---|
 | `references/design.md` | Any interface, component, CSS, Tailwind, slide or document layout (D-01 to D-60) |
-| `references/writing.md` | Any text (W-01 to W-48) |
+| `references/writing.md` | Any text (W-01 to W-49) |
 | `references/writing-ca.md` | Text in Catalan (CA-01 to CA-13) |
 | `references/writing-es.md` | Text in Spanish (ES-01 to ES-10) |
 | `references/writing-en.md` | Text in English (EN-01 to EN-10) |

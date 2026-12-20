@@ -922,7 +922,7 @@ def rhythm_checks(units, forced_lang, file_lang, add):
         add("W-47", mini[0][0], f"{len(mini)} reassuring minimizer(s): " + ", ".join(dict.fromkeys(m.lower() for _, m in mini)), mini[0][1], sev)
 
 
-ORIENT_HEAD = re.compile(r"\b(?:resum|context|situació|introducció|antecedents|summary|overview|background|introduction|resumen|contexto|situación|introducción|antecedentes)\b", re.I)
+ORIENT_HEAD = re.compile(r"\b(?:resum|context|situació|introducció|antecedents|objecte|summary|overview|background|purpose|introduction|resumen|contexto|situación|introducción|antecedentes|objeto)\b", re.I)
 
 
 def orientation_check(units, add):
@@ -936,7 +936,7 @@ def orientation_check(units, add):
         return
     before = sum(len(words(u.text)) for u in body if h1.line < u.line < sections[0].line)
     if before < 40:
-        add("C-17", sections[0].line, f"Only {before} words before the first section: open with the situation, the question and the answer", sections[0].text)
+        add("C-17", sections[0].line, f"Only {before} words before the first section: open with short Background and Purpose blocks", sections[0].text)
 
 
 # ------------------------------------------------------------------- driver

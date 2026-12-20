@@ -18,7 +18,7 @@ Public lists of AI-writing tells exist mostly for English. The Catalan entries b
 | W-18 caveat tail | «Espera mitjana a cada centre. Estimada, no mesurada.» · «Preu de botiga, no de majorista.» | L'advertiment, un sol cop i on calgui: a la nota de mètode. |
 | W-13 negative parallelism | «No és només una app, és una nova manera de cuidar l'hort.» | «L'app t'avisa quan has de regar cada planta.» |
 | W-21 empty opener | «Espero que estiguis molt bé.» | Directament el que cal: «Ens pots enviar la factura de març?» |
-| W-21 eco de la petició | «Ens vau preguntar quines despeses tindrà l'app quan surti de X.» | La situació o la resposta: «Ara X publica l'app i li dona la base de dades, la IA i els correus.» |
+| W-21 eco de la petició | «Ens vau preguntar quines despeses tindrà l'app quan surti de X.» | Els antecedents, en una frase: «L'app està feta amb X, que n'inclou l'allotjament, la base de dades i els correus.» |
 | W-23 negation | «Les proves no es deixen per al final.» | «Provem cada pàgina tan bon punt està feta.» |
 | W-24 unverifiable warmth | «…la nostra porta sempre és oberta.» | «…escriu-nos a hola@exemple.cat i et responem en un dia feiner.» |
 | W-30 comma-tag heading | «El projecte, fase a fase» · «La carta, plat per plat» | «Fases del projecte» · «Carta» |

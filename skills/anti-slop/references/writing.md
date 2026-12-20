@@ -169,7 +169,7 @@ These are the most frequent problems and the first thing to check.
 
 ### W-21 · Empty openers and closers · high
 
-- What: "Great question", "I hope this email finds you well", "I hope everything is fine", "Don't hesitate to contact us", "Let me know if you have any questions", "Hope this helps".
+- What: "Great question", "I hope this email finds you well", "I hope everything is fine", "Don't hesitate to contact us", "Let me know if you have any questions", "Hope this helps". Also an opening that echoes the request back: "You asked us what X will cost", "As requested, here is…", «Ens vau preguntar…». The reader knows what they asked, so start with the answer or the situation.
 - Why: they fill the first and last lines, which are the ones people read. They are also strong chatbot residue.
 - Bad → good: "I hope this email finds you well. I'm writing to ask…" → "Could you send us…?"
 - Detect: per-language lists in `detect.py`.

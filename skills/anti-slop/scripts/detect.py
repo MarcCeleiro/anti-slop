@@ -505,10 +505,10 @@ def L(*alts: str) -> re.Pattern:
 OPENERS = {
     "en": L(r"I hope (?:this|my) (?:email|message|note) finds you well", r"I hope you(?:'re| are) (?:doing )?well", r"(?:I )?hope this helps", r"don't hesitate to", r"do not hesitate to",
             r"feel free to (?:reach out|contact|let me know|ask)", r"please let (?:me|us) know if you have any (?:other )?questions", r"thanks for reaching out", r"great question",
-            r"in conclusion", r"to sum (?:it )?up", r"let's dive in", r"without further ado", r"I'd be (?:happy|glad) to help"),
+            r"you asked (?:us|me)\b", r"as (?:you )?requested", r"as per your request", r"in conclusion", r"to sum (?:it )?up", r"let's dive in", r"without further ado", r"I'd be (?:happy|glad) to help"),
     "ca": L(r"espero que (?:estiguis|estigueu|estigui|esteu) bé", r"disculpeu el silenci", r"perdona el silenci", r"no dubt(?:is|eu|i) (?:a|en)", r"rest(?:em|o) a (?:la )?(?:vostra|teva|seva) (?:entera )?disposició",
-            r"quedo a l'espera", r"esperem que (?:tot )?(?:estigui|vagi) (?:tot )?bé", r"en resum,", r"en definitiva,", r"bona pregunta", r"sense més preàmbuls", r"som-hi!?", r"ja som aquí"),
-    "es": L(r"espero que (?:te encuentres|estés|esté|se encuentre|estéis) bien", r"no dud(?:es|e|éis|en) en", r"qued(?:o|amos) a (?:tu|su|vuestra) (?:entera )?disposición", r"quedamos atentos",
+            r"quedo a l'espera", r"(?:ens|em) (?:vau|vas|va|heu|has|ha) (?:preguntar|demanar|consultar)", r"tal com (?:ens|em) (?:vau|vas|va|heu|has|ha) demana(?:r|t)", r"esperem que (?:tot )?(?:estigui|vagi) (?:tot )?bé", r"en resum,", r"en definitiva,", r"bona pregunta", r"sense més preàmbuls", r"som-hi!?", r"ja som aquí"),
+    "es": L(r"espero que (?:te encuentres|estés|esté|se encuentre|estéis) bien", r"no dud(?:es|e|éis|en) en", r"qued(?:o|amos) a (?:tu|su|vuestra) (?:entera )?disposición", r"quedamos atentos", r"(?:nos|me) (?:preguntasteis|preguntaste|preguntó|pedisteis|pediste|pidió|habéis preguntado|has preguntado)", r"tal (?:y|como) (?:nos|me) (?:pedisteis|pediste|pidió)",
             r"esperamos que todo (?:esté|vaya) bien", r"en resumen,", r"en definitiva,", r"buena pregunta", r"sin más preámbulos", r"¡claro!", r"¡por supuesto!"),
 }
 SIGNPOST = {
